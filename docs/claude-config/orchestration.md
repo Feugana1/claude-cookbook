@@ -132,6 +132,7 @@ Règles de remplissage :
   (`orca agent installed`, erreur de quota = candidat suivant). La règle de
   famille (§4) prime : si le candidat tombe dans la famille du builder, on
   passe au suivant.
+  Organigramme : [`../diagrams/choix-harnais.html`](../diagrams/choix-harnais.html) ; séquence complète du cycle : [`../diagrams/cinematique-feature.html`](../diagrams/cinematique-feature.html).
 
 - Chaque ligne du catalogue projet porte : harnais, modèle, effort, commande
   `worker-start` prête à coller, date du dernier re-classement.

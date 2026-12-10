@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Choix du harnais pour un rôle</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f5f5f5; --color-ink: #2d3142; --color-muted: #4f5d75; --color-accent: #bf4520;
+      --font-sans: 'Geist', system-ui, sans-serif; --font-serif: 'Instrument Serif', serif;
+      --font-mono: 'Geist Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; min-width: 0; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 1000px; display: block; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Organigramme · orchestration multi-agent</p>
+    <h1>Choix du harnais pour un rôle</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1100 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="fc-title fc-desc">
+        <title id="fc-title">Choix du harnais pour un rôle</title>
+        <desc id="fc-desc">Arbre de décision : Antigravity d'abord s'il reste des jetons, Copilot en début de mois, sinon le premier harnais disponible. Le candidat est refusé s'il est de la famille du builder ; sans autre candidat la revue est skipped avec sa raison.</desc>
+        <defs>
+          <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="0.9" fill="rgba(45,49,66,0.10)"/></pattern>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f5f5f5"/>
+        <rect width="100%" height="100%" fill="url(#dots)" opacity="0.55"/>
+
+<line x1="200" y1="88" x2="200" y2="128" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="300" y1="176" x2="400" y2="176" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="200" y1="224" x2="200" y2="264" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="300" y1="312" x2="400" y2="312" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="200" y1="360" x2="200" y2="448" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="200" y1="448" x2="400" y2="448" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="540" y1="176" x2="620" y2="176" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="540" y1="448" x2="620" y2="448" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="620" y1="176" x2="620" y2="448" stroke="#4f5d75" stroke-width="1.2"/>
+<line x1="540" y1="312" x2="660" y2="312" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<line x1="860" y1="312" x2="920" y2="312" stroke="#bf4520" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+<line x1="760" y1="360" x2="760" y2="420" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+<rect x="335.5" y="161" width="29" height="12" rx="2" fill="#f5f5f5"/>
+<text x="350" y="170" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">OUI</text>
+<rect x="335.5" y="297" width="29" height="12" rx="2" fill="#f5f5f5"/>
+<text x="350" y="306" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">OUI</text>
+<rect x="207.5" y="383" width="29" height="12" rx="2" fill="#f5f5f5"/>
+<text x="222" y="392" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NON</text>
+<rect x="207.5" y="239" width="29" height="12" rx="2" fill="#f5f5f5"/>
+<text x="222" y="248" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NON</text>
+<rect x="875.5" y="297" width="29" height="12" rx="2" fill="#f5f5f5"/>
+<text x="890" y="306" fill="#bf4520" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">OUI</text>
+<rect x="767.5" y="383" width="29" height="12" rx="2" fill="#f5f5f5"/>
+<text x="782" y="392" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" text-anchor="middle" letter-spacing="0.12em">NON</text>
+<circle cx="620" cy="312" r="4" fill="#2d3142"/>
+<rect x="120" y="40" width="160" height="48" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="200.0" y="68.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Rôle à pourvoir</text>
+<polygon points="200,128 300,176 200,224 100,176" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="200" y="174" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Antigravity a</text>
+<text x="200" y="188" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">des jetons ?</text>
+<rect x="400" y="152" width="140" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="470.0" y="180.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">agy</text>
+<polygon points="200,264 300,312 200,360 100,312" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="200" y="310" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Début</text>
+<text x="200" y="324" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">de mois ?</text>
+<rect x="400" y="288" width="140" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="470.0" y="316.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Copilot</text>
+<rect x="400" y="424" width="140" height="48" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="470.0" y="445.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Premier disponible</text>
+<text x="470.0" y="460.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">orca agent installed</text>
+<polygon points="760,264 860,312 760,360 660,312" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="760" y="310" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Famille ≠</text>
+<text x="760" y="324" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">builder ?</text>
+<rect x="920" y="288" width="150" height="48" rx="20" fill="rgba(191,69,32,0.08)" stroke="#bf4520" stroke-width="1"/>
+<text x="995.0" y="316.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Harnais retenu</text>
+<rect x="660" y="420" width="200" height="56" rx="20" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="760.0" y="445.0" fill="#2d3142" font-size="12" font-weight="600" font-family="'Geist', sans-serif" text-anchor="middle">Candidat suivant</text>
+<text x="760.0" y="460.0" fill="#4f5d75" font-size="9" font-family="'Geist Mono', monospace" text-anchor="middle">aucun → skipped : raison</text>
+<line x1="40" y1="520" x2="1060" y2="520" stroke="rgba(45,49,66,0.10)" stroke-width="0.8"/>
+<text x="40" y="538" fill="#4f5d75" font-size="8" font-family="'Geist Mono', monospace" letter-spacing="0.18em">LÉGENDE · ERREUR DE QUOTA = CANDIDAT SUIVANT · LA RÈGLE DE FAMILLE PRIME SUR LA PRÉFÉRENCE</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

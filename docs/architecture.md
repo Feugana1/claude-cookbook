@@ -79,6 +79,8 @@ catalogue d'outils et brief : [`orchestration.md`](claude-config/orchestration.m
 
 ## 3. Cycle d'une feature
 
+Version HTML autonome (SVG, style par défaut) : [`diagrams/cinematique-feature.html`](diagrams/cinematique-feature.html).
+
 ```mermaid
 sequenceDiagram
     actor H as Humain
