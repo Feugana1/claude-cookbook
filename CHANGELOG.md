@@ -4,6 +4,7 @@
 
 ### Added
 - `docs/architecture.md` : schémas mermaid (distribution marketplace → core / packs → projet, plugin vs bootstrap ; trois couches ; cycle d'une feature avec hooks, revue croisée, CI). Lié depuis README, AGENTS, setup et orchestration.
+- `docs/claude-config/orchestration.md` : choix de candidat par disponibilité/quota (Antigravity d'abord avec jetons, Copilot en début de mois, sinon premier disponible ; famille ≠ builder prime).
 
 ### Fixed
 - `docs/templates/AGENTS.md` : plus de nombre d'agents en dur (renvoi à `scripts/inventory.sh`).

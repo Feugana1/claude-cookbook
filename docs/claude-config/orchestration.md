@@ -125,6 +125,14 @@ dans `docs/claude-config/harness-catalog.md` et le tient à jour.
 
 Règles de remplissage :
 
+- **Choix par disponibilité et quota** (préférence PO) : le « premier
+  disponible » se décide sur les jetons restants, pas sur un vendeur figé.
+  Antigravity (`agy`) d'abord tant qu'il a des jetons ; Copilot en début de
+  mois (quota mensuel remis à zéro) ; sinon le premier harnais disponible
+  (`orca agent installed`, erreur de quota = candidat suivant). La règle de
+  famille (§4) prime : si le candidat tombe dans la famille du builder, on
+  passe au suivant.
+
 - Chaque ligne du catalogue projet porte : harnais, modèle, effort, commande
   `worker-start` prête à coller, date du dernier re-classement.
 - Un candidat non installé n'apparaît pas. Un candidat installé mais jamais
