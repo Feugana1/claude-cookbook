@@ -1,6 +1,6 @@
 # AGENTS.md — opérer ce cookbook
 
-Instructions pour un agent Claude Code. Vue d'ensemble : [README.md](README.md). Install et vérification : [docs/claude-config/setup.md](docs/claude-config/setup.md). Catalogue d'agents : [docs/claude-config/experts.md](docs/claude-config/experts.md). Comptes à jour : `bash scripts/inventory.sh`.
+Instructions pour un agent Claude Code. Vue d'ensemble : [README.md](README.md). Install et vérification : [docs/claude-config/setup.md](docs/claude-config/setup.md). Architecture : [docs/architecture.md](docs/architecture.md). Catalogue d'agents : [docs/claude-config/experts.md](docs/claude-config/experts.md). Comptes à jour : `bash scripts/inventory.sh`.
 
 `$COOKBOOK_DIR` = chemin du clone du cookbook (à demander si inconnu).
 
@@ -39,8 +39,8 @@ Lire `docs/lessons.md`, appliquer, ajouter le pattern à `docs/anti-patterns.md`
 - **Un expert dit REJECT → tu corriges, tu ne contournes pas.**
 - Nouvelle feature → `/feature` (ou `product-strategist` si vision documentée). Avant commit non-trivial → `code-reviewer`/`reviewer`. Avant push → `scan-secu.sh`.
 - **Revue croisée = famille de modèle différente du builder ; les tests sont la spec** : verrou `lock-tests` pendant l'implémentation.
-- Pas de cérémonie (CHANGELOG, releases, multi-lang) : kit perso solo.
-- **Aucun chiffre en dur** (nombre d'agents, de steps, version) dans les docs : utiliser `scripts/inventory.sh`. La version vit uniquement dans `.claude-plugin/plugin.json`.
+- Pas de cérémonie : pas de release formelle ni de multi-lang (kit perso solo), mais `CHANGELOG.md` tenu à jour à chaque changement de comportement.
+- **Aucun chiffre en dur** (nombre d'agents, de steps, version) dans les docs : utiliser `scripts/inventory.sh`. La version vit uniquement dans `plugins/core/.claude-plugin/plugin.json`.
 
 ## Si tu modifies le cookbook
 

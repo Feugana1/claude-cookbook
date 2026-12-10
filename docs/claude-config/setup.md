@@ -1,5 +1,7 @@
 # Setup — installer le cookbook
 
+Schémas (distribution plugin vs bootstrap, trois couches, cycle d'une feature) : [`../architecture.md`](../architecture.md).
+
 > Doc canonique d'installation et de vérification. Catalogue d'agents : [`experts.md`](experts.md). Mapping rôles ↔ stack : README du pack (`plugins/<stack>/README.md`, copié en `docs/claude-config/stack-<stack>.md` par le bootstrap).
 
 ---

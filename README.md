@@ -21,7 +21,7 @@ Trois mécanismes, trois déclencheurs. L'humain tape les skills ; les agents et
 
 Règles : un expert dit **REJECT** → on corrige, on ne contourne pas. Pas de `--no-verify`. Un hook bloque légitimement → `// canonical-skip:<rule>:<reason>` dans le diff.
 
-Liste et comptes : `bash scripts/inventory.sh`. Catalogue par couche : [`docs/claude-config/experts.md`](docs/claude-config/experts.md). Orchestration multi-harnais : [`docs/claude-config/orchestration.md`](docs/claude-config/orchestration.md).
+Schémas (distribution, trois couches, cycle d'une feature) : [`docs/architecture.md`](docs/architecture.md). Liste et comptes : `bash scripts/inventory.sh`. Catalogue par couche : [`docs/claude-config/experts.md`](docs/claude-config/experts.md). Orchestration multi-harnais : [`docs/claude-config/orchestration.md`](docs/claude-config/orchestration.md).
 
 ---
 
@@ -38,7 +38,7 @@ bash scripts/inventory.sh --json   # machine-readable
 
 ## Structure
 
-Un marketplace, deux plugins : un **core** générique et des **packs de stack** optionnels.
+Un marketplace : un **core** générique et des **packs de stack** optionnels. Schémas : [`docs/architecture.md`](docs/architecture.md).
 
 ```
 .claude-plugin/marketplace.json      déclare cookbook-core + un plugin par pack de stack
@@ -47,16 +47,16 @@ plugins/
 ├── core/                            générique, aucune mention de stack
 │   ├── .claude-plugin/plugin.json   source unique de la version
 │   ├── agents/                      rôles génériques (1 fichier par use case)
-│   ├── skills/                      /feature /pre-pr /secu /commit /pr /refactor /multi-agent /ai-config /prod-readiness
+│   ├── skills/                      /feature /dispatch /pre-pr /secu /commit /pr /refactor /multi-agent /ai-config /prod-readiness
 │   ├── hooks/                       precommit-check, lock-tests, agent-metrics
 │   └── scripts/                     scan-secu.sh + scan-secu.d/ (steps génériques),
 │                                    scan-ai-config, scan-prod-readiness, sbom, statusline
-└── adonisjs/                        pack optionnel, dépend de cookbook-core
-    ├── .claude-plugin/plugin.json
-    ├── agents/                      experts stack-aware (couches 1-5)
-    ├── skills/                      /ux-review (Edge)
-    ├── hooks/                       dispatch-expert (patterns P0 Adonis)
-    └── scripts/                     steps scan-secu Edge/Lucid/Adonis, check-file-sizes.js
+├── adonisjs/                        pack optionnel, dépend de cookbook-core
+│   ├── .claude-plugin/plugin.json
+│   ├── agents/                      experts stack-aware (couches 1-5)
+│   ├── skills/                      /ux-review (Edge)
+│   ├── hooks/                       dispatch-expert (patterns P0 Adonis)
+│   └── scripts/                     steps scan-secu Edge/Lucid/Adonis, check-file-sizes.js
 └── expo/                            pack optionnel (Expo / React Native), même structure
     ├── agents/                      experts mobile (architecture, sécurité MASVS, perf, review)
     ├── hooks/                       dispatch-expert (patterns P0 mobiles)
@@ -64,7 +64,7 @@ plugins/
 
 bootstrap-claude.sh                  fallback : copie core (+ pack) dans un projet
 scripts/inventory.sh                 comptes générés depuis le filesystem
-docs/                                lessons, anti-patterns, templates, claude-config/
+docs/                                architecture, lessons, anti-patterns, templates, claude-config/
 commitlint.config.js  lefthook.yml  .markdownlint.json   outillage du cookbook
 ```
 
@@ -123,7 +123,7 @@ bash $COOKBOOK_DIR/bootstrap-claude.sh . --update
 - **Fichiers retirés du cookbook** (`plugins/core/retired.txt`) et fichiers d'un pack non retenu : sauvegardés puis supprimés (changement de stack propre), sauf s'ils ont été adaptés par le projet.
 - `scripts/scan-secu.d/` n'est installé que si le `scan-secu.sh` du projet charge ces étapes : un `scan-secu.sh` monolithique adapté reste seul.
 - **Chemins refusés par le projet** : listés dans `.claude/.cookbook-ignore` (à commiter), un motif glob par ligne (`*` couvre aussi `/`, `#` commente), ex. `docs/templates/*`. Le bootstrap ne les ajoute, ne les met à jour ni ne les retire, même avec `--force`. Sans cette liste, un fichier supprimé à la main revient au `--update` suivant.
-- Tes agents, skills et commands maison ne sont jamais touchés.
+- Tes agents et skills maison (ceux que le cookbook ne livre pas) ne sont jamais touchés.
 
 ---
 

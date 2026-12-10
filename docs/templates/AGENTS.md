@@ -9,7 +9,7 @@
 
 - **Stack** : `<remplir : AdonisJS 6 / Next.js 15 / Django 5 / …>`
 - **Mode cookbook** : `<--stack=adonisjs | --stack=expo | --stack=none>`
-- **Agents disponibles** : voir `.claude/agents/` (mode adonisjs → 13 agents / mode none → 10 rôles génériques)
+- **Agents disponibles** : voir `.claude/agents/` (rôles génériques dans `roles/`, agents du pack dans `stacks/<stack>/`) ; liste à jour : `bash scripts/inventory.sh` côté cookbook
 
 ---
 

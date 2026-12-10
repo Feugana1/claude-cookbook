@@ -8,6 +8,8 @@
 
 ## 1. Trois couches
 
+> Vue d'ensemble du cookbook (distribution, cycle d'une feature) : [`../architecture.md`](../architecture.md).
+
 ```
 ┌──────────────────────────────────────────────────────────────────┐
 │ Couche 1 — Orchestrateur externe (Orca orchestrator)             │

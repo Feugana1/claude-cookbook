@@ -1,5 +1,15 @@
 # Changelog
 
+## Unreleased
+
+### Added
+- `docs/architecture.md` : schémas mermaid (distribution marketplace → core / packs → projet, plugin vs bootstrap ; trois couches ; cycle d'une feature avec hooks, revue croisée, CI). Lié depuis README, AGENTS, setup et orchestration.
+
+### Fixed
+- `docs/templates/AGENTS.md` : plus de nombre d'agents en dur (renvoi à `scripts/inventory.sh`).
+- `AGENTS.md` : règle « pas de CHANGELOG » contredisait le dépôt ; chemin de la version corrigé (`plugins/core/.claude-plugin/plugin.json`).
+- `README.md` : mention obsolète des « commands », arbre de structure mal imbriqué, skill `/dispatch` absent de la liste.
+
 ## 0.3.0 — 2026-12-10
 
 ### Added
