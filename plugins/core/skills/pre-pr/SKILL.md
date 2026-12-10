@@ -22,6 +22,7 @@ Invocation manuelle. Lance la séquence des vérifications locales **avant** de 
 3. **Tests** — script `test` (rapide / unitaires seulement si la suite complète est longue)
 4. **Build** — script `build`
 5. **Checks du projet** — tout script de garde additionnel (ex : ratchet de taille de fichiers, `check:*`) documenté dans `CLAUDE.md` ou la CI
+6. **Revue croisée (famille ≠ builder)** — un reviewer d'une **autre famille** de modèle que celle qui a codé relit le diff (`docs/claude-config/orchestration.md` §4). Via `/dispatch reviewer` : `orca orchestration worker-start --agent <harnais> --model <modèle> --effort high --spec-file <brief>` (ou `--task <id>` si le lot vit dans un run). Sans Orca : `codex review`, `gemini -p`, ou tout harnais installé d'une autre famille. Aucune autre famille installée → `skipped: <raison>` explicite dans le résumé, jamais silencieux. Verdict NEEDS CHANGES / REJECT = fail.
 
 Lancer **séquentiellement**, stopper au premier fail. Ne pas inventer un check absent du projet : le signaler « non configuré » et continuer.
 
@@ -39,6 +40,7 @@ Si tous OK :
 
 - `CLAUDE.md` du projet (commandes courantes, limites)
 - La CI du projet (job qualité) : ce skill la mirroir en local
+- `docs/claude-config/orchestration.md` (catalogue par rôle, règle de famille) et `docs/claude-config/harness-catalog.md` du projet
 
 ## Format de sortie
 
@@ -49,6 +51,7 @@ Si tous OK :
 [✓] Typecheck   — OK
 [✗] Build       — FAIL : <extrait erreur>
 [ ] Tests       — skipped (séquence arrêtée)
+[ ] Revue croisée — <SHIP | NEEDS CHANGES | skipped: raison>
 
 **Verdict** : NOT READY
 

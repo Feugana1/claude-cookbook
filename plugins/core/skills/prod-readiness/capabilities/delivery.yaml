@@ -1,4 +1,4 @@
-# Delivery capabilities V0 — 6 items
+# Delivery capabilities V0
 
 - name: ci
   domain: delivery
@@ -16,6 +16,26 @@
     - file_exists: "Jenkinsfile"
   confirmation_signals:
     - workflow_runs_tests: true
+
+# Une CI qui lint et build sans exécuter la suite n'est pas un juge.
+# Détection : un workflow lance la commande de test de la toolchain ET déclare
+# les services (postgres/redis) dont dépendent les tests fonctionnels.
+- name: ci_runs_test_suite
+  domain: delivery
+  weight: 8
+  maturity_required:
+    prototype: optional
+    mvp: recommended
+    production: required
+    enterprise: required
+  detection_signals:
+    - github_workflow_contains: "npm test"
+    - github_workflow_contains: "node ace test"
+    - github_workflow_contains: "pytest"
+    - github_workflow_contains: "go test"
+    - github_workflow_contains: "cargo test"
+  confirmation_signals:
+    - github_workflow_contains: "services:"  # postgres/redis déclarés si les tests fonctionnels en dépendent
 
 - name: cd
   domain: delivery

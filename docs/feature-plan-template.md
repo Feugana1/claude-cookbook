@@ -130,6 +130,18 @@ export interface XBody { … }
 - [ ] **T17 — SSRF completeness** : tout URL validator utilisateur (webhooks, imports, redirects) fait résolution DNS AVANT vérification ranges, ET vérifie contre la liste complète : `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16`, `127.0.0.0/8`, `169.254.0.0/16`, `::1`, `fc00::/7`, `fe80::/10`. Suivre les redirects avec re-check à chaque hop. Schéma contraint HTTPS. Attention : `127.0.0.1.nip.io` résout vers loopback.
 - [ ] **T18 — GDPR data minimization** : (a) toute donnée personnelle collectée (IP visiteur, name/email visiteur, EXIF UserComment/Artist/Make/Model) a durée de conservation documentée + base légale. (b) EXIF strip sur photos livrées inclut GPS ET UserComment/Artist/IPTC/XMP. (c) Feature d'identification visiteur doit soit persister la donnée, soit ne pas collecter.
 
+## 3c. Cas de test (obligatoire)
+
+Les tests font partie de la spec. Ils s'écrivent **avant** les lots, échouent, puis l'implémentation les fait passer sans les modifier.
+
+| # | Cas | Type (unit / fonctionnel / e2e) | Fichier cible | Lot |
+|---|---|---|---|---|
+| T1 | <comportement nominal> | unit | `tests/unit/<...>.spec.ts` | 1 |
+| T2 | <cas limite / erreur> | fonctionnel | `tests/functional/<...>.spec.ts` | 1 |
+| T3 | <règle de sécurité / isolation> | fonctionnel | | 2 |
+
+Procédure : écrire T1…Tn (rouges) → `touch .claude/.lock-tests` → lots. Le hook `lock-tests` bloque toute édition de `tests/**` pendant l'implémentation. Un test réellement faux → l'agent le signale, l'humain seul lève le verrou (`rm .claude/.lock-tests`), corrige, repose le verrou.
+
 ## 4. Non-goals (5 lignes)
 
 - ❌ Ce qu'on NE fait PAS dans cette phase (à scope creep-block)
@@ -158,6 +170,7 @@ export interface XBody { … }
 Cocher chaque dimension (le compte est celui de la liste ci-dessous). Si une dimension est non-applicable, écrire `N/A — <raison>`.
 
 - [ ] **Threat model §3b re-vérifié** : les 18 classes T1-T18 = SÉCURISÉ ou N/A, findings résolus (**EN AMONT de scan-secu** — le grep statique ne couvre pas ces classes)
+- [ ] **Cas de test §3c** écrits avant les lots (rouges), verrou `.claude/.lock-tests` posé pendant l'implémentation, levé seulement par l'humain
 - [ ] **Tests unit** zone critique (paiement, auth, compta/légal, sécu multi-tenant) — commande de test du projet
 - [ ] **IDOR multi-tenant** : toutes queries scopées au tenant (`.where('userId', effectiveUserId)` ou équivalent)
 - [ ] **Soft-delete** : filtre `deletedAt` sur les tables qui en ont
@@ -202,10 +215,11 @@ Cocher chaque dimension (le compte est celui de la liste ci-dessous). Si une dim
 
 ## Workflow recommandé
 
-1. **Avant code** : remplir §1-4 (why, decisions, architecture, non-goals) + §6 completeness liste + §8 success criteria. Ces 5 sections sont la "spec".
-2. **Pendant code** : MAJ §5 lots (status + commit-id) à chaque commit majeur. C'est le "plan vivant".
-3. **Avant merge** : cocher §6. Si une dimension fail → fix avant merge, pas après.
-4. **Après merge** : entrée dans le journal du projet (`docs/dev-changelog.md` ou `docs/lessons.md`). Le doc feature reste pour archive (utile pour onboarding + audit).
+1. **Avant code** : remplir §1-4 (why, decisions, architecture, cas de test §3c, non-goals) + §6 completeness liste + §8 success criteria. Ces 5 sections sont la "spec".
+2. **Tests d'abord (§3c)** : écrire les cas rouges, poser le verrou `.claude/.lock-tests`, puis exécuter les lots.
+3. **Pendant code** : MAJ §5 lots (status + commit-id) à chaque commit majeur. C'est le "plan vivant".
+4. **Avant merge** : cocher §6. Si une dimension fail → fix avant merge, pas après.
+5. **Après merge** : entrée dans le journal du projet (`docs/dev-changelog.md` ou `docs/lessons.md`). Le doc feature reste pour archive (utile pour onboarding + audit).
 
 ## Anti-patterns à éviter
 

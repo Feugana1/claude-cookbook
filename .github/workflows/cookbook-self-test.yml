@@ -31,6 +31,8 @@ jobs:
         run: bash scripts/test-scan-secu-steps.sh
       - name: Test precommit hook
         run: bash scripts/test-precommit-hook.sh
+      - name: Test lock-tests hook
+        run: bash scripts/test-lock-tests-hook.sh
       - name: markdownlint
         run: npx --yes markdownlint-cli@0.42.0 '**/*.md' --ignore node_modules --ignore 'plugins/**/skills/**/references'
 

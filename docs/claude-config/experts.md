@@ -19,13 +19,14 @@ Une instruction `CLAUDE.md` est **consultative** (suivie ~80 % du temps). Suffis
 
 Le but n'est pas de remplacer `CLAUDE.md` mais de matérialiser ses sections P0 sans dépendre de la discipline d'une session.
 
-## 2. Trois niveaux
+## 2. Quatre niveaux
 
 | Niveau | Mécanisme | Déclenchement |
 |---|---|---|
 | **N1 Hook** | script `PostToolUse` : match path + grep | automatique à chaque Edit/Write |
 | **N2 Subagent** | `.claude/agents/*.md` | Claude délègue d'après la `description` |
 | **N3 Skill** | `.claude/skills/*/SKILL.md` | l'humain tape `/<skill>` |
+| **N4 Orchestrateur externe** | catalogue d'outils (`docs/claude-config/orchestration.md`) + `orca orchestration worker-start` | `/dispatch <rôle> <tâche>` ou coordinateur Orca |
 
 Un hook **ne lance pas** de subagent : il bloque les P0 et **suggère** en sortie les experts à invoquer.
 
@@ -59,6 +60,7 @@ Install **exclusif** : un rôle générique et son override stack ne coexistent 
 Notes d'usage :
 - `product-strategist` est la gate d'entrée des **nouvelles features** (pas bugfix ni refactor). Sans vision produit (`PRODUCT.md` ou `docs/vision.md`), il rend `BLOCKED-SETUP`.
 - `code-reviewer` / `mobile-code-reviewer` / `reviewer` **orchestrent** : ils lancent `scan-secu.sh` et lisent sa sortie, ils ne re-greppent pas.
+- Le reviewer final d'une PR doit venir d'une famille de modèle différente du builder : un modèle ne juge pas son propre travail. Détail et commande dans [`orchestration.md`](orchestration.md).
 - Les experts domain (compta, marketplace, quotas…) sont **projet-spécifiques** : ils vivent dans le `.claude/agents/` du projet, jamais dans le cookbook.
 
 ## 5. Maintenance
@@ -88,4 +90,5 @@ Notes d'usage :
 
 - **Trimestriel** : quels skills/agents ont été invoqués, ajuster les `description` si sur/sous-invocation.
 - **Après chaque incident** : un hook P0 ou un expert l'aurait-il bloqué ? Sinon ajouter la règle.
+- **Re-classer le catalogue d'outils** ([`orchestration.md`](orchestration.md)) sur `.claude/metrics/agents.jsonl` et `orca orchestration worker-read`.
 - **Après chaque évolution majeure de Claude Code** : re-vérifier hooks (format JSON I/O, matchers), frontmatter agents/skills, format plugin.

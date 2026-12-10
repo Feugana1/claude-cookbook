@@ -40,6 +40,12 @@
 4. Si NO-GO : documenter refus, proposer alternative
 5. Si BLOCKED-SETUP : PRODUCT.md manquant, aider user à le créer d'abord
 
+## Quand un user te demande « dispatche sur codex / gemini / kimi… »
+
+1. Invoquer `/dispatch <rôle> <tâche>` : il choisit le premier outil disponible du catalogue pour le rôle et propose la commande `orca orchestration worker-start`.
+2. Catalogue et brief agnostique : `docs/claude-config/orchestration.md` (vérifier la dispo avec `orca agent installed`).
+3. Règle : famille de modèle du reviewer ≠ famille du builder.
+
 ## Quand un user te demande "commit"
 
 1. Vérifier diff non-trivial (≥ 2 fichiers OU ≥ 50L OU touche `app/middleware/migrations/routes`)

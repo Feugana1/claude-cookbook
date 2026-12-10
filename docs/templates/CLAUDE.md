@@ -149,6 +149,12 @@ the docs/anti-patterns.md detail row when appropriate).
   is the default for calls without one, so nothing inherits Opus. Put
   `env` in the user-level settings too: per-project settings do not
   reach git worktrees opened as separate projects.
+- Cross-review before PR: the reviewer comes from a different model
+  family than the builder (`/pre-pr` step 6); delegate to another
+  harness via `/dispatch <role> <task>` — catalogue in
+  `docs/claude-config/orchestration.md`.
+- Test cases (§3c of the feature doc) are written before the lots; the
+  `.claude/.lock-tests` lock stays on during implementation.
 - Code graph / index tool before grep + Read when the repo has one.
 - PDFs: `pdftotext`, never Read (unless analysing images).
 - Known file: read it directly, no search.

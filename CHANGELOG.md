@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.3.0 — 2026-12-10
+
+### Added
+- Hook `lock-tests` (PreToolUse Edit|Write|MultiEdit) : avec le marqueur `.claude/.lock-tests`, toute édition d'un fichier de test est bloquée — les tests sont la spec, l'humain seul lève le verrou. Tests `scripts/test-lock-tests-hook.sh` + étape CI.
+- Hook `agent-metrics` (PostToolUse Agent) : une ligne JSON par délégation dans `.claude/metrics/agents.jsonl` (non versionné) pour re-classer le catalogue d'outils sur du mesuré.
+- `docs/claude-config/orchestration.md` : schéma trois couches (orchestrateur externe Orca, dépôt agnostique, CI juge), catalogue d'outils par rôle selon disponibilité, règle « famille du reviewer ≠ famille du builder », brief agnostique.
+- Skill `/dispatch <rôle> <tâche>` : choisit l'outil disponible pour le rôle et propose la commande `orca orchestration worker-start` (fallback CLI du harnais).
+- Template feature : section « 3c. Cas de test (obligatoire) », tests avant lots.
+- Prod-readiness : capability `ci_runs_test_suite` (une CI qui n'exécute pas la suite n'est pas un juge).
+
+### Changed
+- `hooks.json` du plugin et `docs/templates/settings.json` enregistrent `lock-tests` et `agent-metrics`.
+- `/pre-pr` : étape 6 « Revue croisée (famille ≠ builder) » avec verdict ou skip explicite.
+- `/feature` : étape « cas de test d'abord + verrou » entre le dispatch des experts et l'implémentation.
+- `experts.md` (niveau N4 orchestrateur), `setup.md`, `AGENTS.md`, `README.md`, templates `CLAUDE.md` / `AGENTS.md` alignés.
+
 ## 0.2.1 — 2026-11-26
 
 ### Fixed

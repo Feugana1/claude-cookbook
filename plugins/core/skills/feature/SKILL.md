@@ -37,8 +37,9 @@ Tu identifies un pattern existant chez un concurrent tracké dans `docs/competit
 5. Si **NO-GO** → expliquer pourquoi (concurrents + anti-références), **ne pas coder**, proposer alternatives.
 6. **Plan d'implémentation** : passer en plan mode natif (`EnterPlanMode`). Le plan = §3 Architecture + §5 Lots du doc feature (files map, ordre des lots, commande de vérification par lot). Le user valide le plan ; le doc feature est la seule copie du plan.
 7. **Dispatch experts** selon le scope : si `docs/dispatch-matrix.md` existe dans le projet, la suivre ; sinon lister `.claude/agents/**` et choisir ceux dont la `description` correspond aux paths touchés (architecte, sécurité, données, linters). Architectes et cross-cutting en parallèle, domain en séquentiel. Un expert dit REJECT → corriger le plan, pas contourner.
-8. Implémentation lot par lot selon le workflow du `CLAUDE.md` du projet ; §5 du doc feature mis à jour à chaque commit (status + hash).
-9. **Closure** : voir `references/closure-checklist.md` (journal de livraison, benchmark concurrent, memory, skill/agent récurrent).
+8. **Cas de test d'abord** : écrire les tests du §3c de la spec (ils échouent), `touch .claude/.lock-tests`, puis lancer les lots ; l'agent implémenteur ne touche plus `tests/**` (hook `lock-tests`). Un test qui semble faux → l'agent le signale, l'humain lève le verrou, corrige, repose.
+9. Implémentation lot par lot selon le workflow du `CLAUDE.md` du projet ; §5 du doc feature mis à jour à chaque commit (status + hash). Lot délégué à un autre harnais → `/dispatch builder`.
+10. **Closure** : voir `references/closure-checklist.md` (journal de livraison, benchmark concurrent, memory, skill/agent récurrent).
 
 ## Process Flow
 
@@ -50,6 +51,7 @@ digraph feature_flow {
     "Créer docs/features/<nom>.md" [shape=box];
     "Plan mode natif" [shape=box];
     "Dispatch experts" [shape=box];
+    "Cas de test + verrou" [shape=box];
     "Implementation" [shape=box];
     "Closure" [shape=doublecircle];
     "REVOIR: reformuler + relancer" [shape=box];
@@ -66,7 +68,8 @@ digraph feature_flow {
     "REVOIR: reformuler + relancer" -> "product-strategist (subagent)";
     "Créer docs/features/<nom>.md" -> "Plan mode natif";
     "Plan mode natif" -> "Dispatch experts";
-    "Dispatch experts" -> "Implementation";
+    "Dispatch experts" -> "Cas de test + verrou";
+    "Cas de test + verrou" -> "Implementation";
     "Implementation" -> "Closure";
 }
 ```
@@ -108,7 +111,7 @@ digraph feature_flow {
 
 ## References
 
-- `references/closure-checklist.md` — détails phase 9 closure
+- `references/closure-checklist.md` — détails phase 10 closure
 - `references/strategic-gate-examples.md` — verdicts product-strategist réels passés (calibration)
 
 ## Sources
@@ -117,5 +120,6 @@ digraph feature_flow {
 - `docs/claude-config/setup.md` §3 — règle de routage cookbook vs plugins génériques
 - `PRODUCT.md` + `docs/vision.md` — direction produit
 - `docs/competitive-benchmark/` — fiches concurrents (si présent)
-- `docs/feature-plan-template.md` — template doc feature
+- `docs/feature-plan-template.md` — template doc feature (§3c cas de test)
+- `docs/claude-config/orchestration.md` — verrou tests, dispatch multi-harnais
 - `CLAUDE.md` du projet (workflow, discipline agentic)

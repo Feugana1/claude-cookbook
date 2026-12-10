@@ -15,12 +15,13 @@ Trois mécanismes, trois déclencheurs. L'humain tape les skills ; les agents et
 | Nouvelle feature | `/feature` | `product-strategist` rend GO / REVOIR / NO-GO ; sans GO, pas de code |
 | Pendant le code | rien | experts auto-dispatchés d'après leur `description` (architecte, sécurité, données, linter) ; hook pack bloque les patterns P0 sur Edit/Write |
 | Avant commit | `/pre-pr` puis `/commit` | hook pre-commit analyse le diff staged et suggère `reviewer` / `code-reviewer` ; `--no-verify` refusé par permission |
+| Avant PR | `/pre-pr` (revue croisée) / `/dispatch <rôle> <tâche>` | worker d'un autre harnais via l'orchestrateur Orca |
 | Avant push / PR | `/secu` puis `/pr` | `scan-secu.sh` (delta en pre-commit, full avant push, cron hebdo en CI) |
 | Audit ponctuel | `/multi-agent`, `/refactor`, `/prod-readiness`, `/ai-config`, `/ux-review` (pack) | — |
 
 Règles : un expert dit **REJECT** → on corrige, on ne contourne pas. Pas de `--no-verify`. Un hook bloque légitimement → `// canonical-skip:<rule>:<reason>` dans le diff.
 
-Liste et comptes : `bash scripts/inventory.sh`. Catalogue par couche : [`docs/claude-config/experts.md`](docs/claude-config/experts.md).
+Liste et comptes : `bash scripts/inventory.sh`. Catalogue par couche : [`docs/claude-config/experts.md`](docs/claude-config/experts.md). Orchestration multi-harnais : [`docs/claude-config/orchestration.md`](docs/claude-config/orchestration.md).
 
 ---
 
@@ -47,7 +48,7 @@ plugins/
 │   ├── .claude-plugin/plugin.json   source unique de la version
 │   ├── agents/                      rôles génériques (1 fichier par use case)
 │   ├── skills/                      /feature /pre-pr /secu /commit /pr /refactor /multi-agent /ai-config /prod-readiness
-│   ├── hooks/                       precommit-check
+│   ├── hooks/                       precommit-check, lock-tests, agent-metrics
 │   └── scripts/                     scan-secu.sh + scan-secu.d/ (steps génériques),
 │                                    scan-ai-config, scan-prod-readiness, sbom, statusline
 └── adonisjs/                        pack optionnel, dépend de cookbook-core

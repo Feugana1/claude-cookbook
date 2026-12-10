@@ -26,11 +26,19 @@ Suivre [experts.md §5](docs/claude-config/experts.md) : vérifier l'absence de 
 
 Lire `docs/lessons.md`, appliquer, ajouter le pattern à `docs/anti-patterns.md` s'il est nouveau, proposer la remontée au cookbook s'il est générique.
 
+## « Dispatche une tâche sur un autre harnais »
+
+1. Lire [docs/claude-config/orchestration.md](docs/claude-config/orchestration.md) (catalogue d'outils par rôle, brief agnostique).
+2. Vérifier la disponibilité : `orca agent installed`.
+3. Utiliser `/dispatch <rôle> <tâche>` : il choisit le premier outil dispo du catalogue et propose la commande `orca orchestration worker-start`.
+4. Famille de modèle du reviewer ≠ famille du builder.
+
 ## Règles du cookbook
 
 - **Un rôle = un fichier. Générique OU stack, jamais les deux** pour un même use case. Un agent de pack durcit l'agent core qu'il remplace (`pack.conf` → `REPLACES`).
 - **Un expert dit REJECT → tu corriges, tu ne contournes pas.**
 - Nouvelle feature → `/feature` (ou `product-strategist` si vision documentée). Avant commit non-trivial → `code-reviewer`/`reviewer`. Avant push → `scan-secu.sh`.
+- **Revue croisée = famille de modèle différente du builder ; les tests sont la spec** : verrou `lock-tests` pendant l'implémentation.
 - Pas de cérémonie (CHANGELOG, releases, multi-lang) : kit perso solo.
 - **Aucun chiffre en dur** (nombre d'agents, de steps, version) dans les docs : utiliser `scripts/inventory.sh`. La version vit uniquement dans `.claude-plugin/plugin.json`.
 

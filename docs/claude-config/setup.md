@@ -13,6 +13,8 @@
 | Claude Code CLI | `claude --version` |
 | `jq` (utilisé par les hooks) | `jq --version` |
 | bash 4+ ou zsh | — |
+| `orca` CLI (orchestrateur multi-harnais, optionnel) | `orca agent installed` |
+| Un second harnais (ex. `codex`) pour la revue croisée, optionnel | `codex --version` |
 
 Optionnels pour `scan-secu.sh` complet : `trivy`, `gitleaks`, `jscpd`, `license-checker` (le script skip si absent).
 
@@ -59,6 +61,8 @@ Liste et comptes : `bash $COOKBOOK_DIR/scripts/inventory.sh`.
 | Scan sécurité, prod-readiness, SBOM, statusline | `scripts/` |
 | Templates (CLAUDE, AGENTS, PRODUCT…) | `docs/templates/` |
 
+**Fichiers locaux à ignorer** (jamais versionnés) : `.claude/.lock-tests` (verrou des tests) et `.claude/metrics/` (métriques de délégation).
+
 **À fournir par chaque projet** (jamais dans le cookbook) : `PRODUCT.md` / `docs/vision.md`, docs domain (architecture, design-system, DB, storage…), agents domain, secrets, `settings.local.json`.
 
 ## 3. Compléments recommandés
@@ -77,6 +81,8 @@ Liste et comptes : `bash $COOKBOOK_DIR/scripts/inventory.sh`.
 | Deny-rules | `> git commit --no-verify -m x` | refusé par permission deny |
 | Hook dispatcher | Edit volontaire d'un pattern P0 de la stack | bloqué avec `[hook:…-P0] BLOCKED` |
 | Hook precommit | `git commit` avec diff staged | analyse en stderr + hint `code-reviewer` |
+| Hook lock-tests | `touch .claude/.lock-tests` puis Edit d'un fichier de test | `[hook:lock-tests] BLOQUÉ` ; `rm .claude/.lock-tests` ensuite |
+| Hook metrics | une délégation à un subagent | nouvelle ligne dans `.claude/metrics/agents.jsonl` |
 | scan-secu | `bash scan-secu.sh` | étapes auto-comptées, verdict final |
 
 ## 5. Troubleshooting

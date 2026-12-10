@@ -16,3 +16,5 @@ yarn-error.log
 # Local, jamais versionné
 .leak-patterns
 .claude/.cookbook-backup/
+.claude/.lock-tests
+.claude/metrics/
