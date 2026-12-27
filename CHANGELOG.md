@@ -9,6 +9,7 @@
 - `docs/diagrams/` : cinématique de l'orchestration en HTML/SVG autonome (séquence du cycle feature avec fragment alt « famille ≠ builder » ; organigramme du choix de harnais). Style par défaut du skill diagram-design, restylable sur demande.
 
 ### Fixed
+- `plugins/core/retired.txt` : dix lignes retirées qui désignaient des fichiers toujours livrés (`docs/{lessons,anti-patterns,feature-plan-template,architecture}.md`, `pack.conf`, `README.md` et `settings.hooks.json` des packs). Un fichier ne peut pas être à la fois installé et retiré ; les chemins `plugins/…` ne correspondaient d'ailleurs à rien dans un projet cible.
 - `docs/templates/AGENTS.md` : plus de nombre d'agents en dur (renvoi à `scripts/inventory.sh`).
 - `AGENTS.md` : règle « pas de CHANGELOG » contredisait le dépôt ; chemin de la version corrigé (`plugins/core/.claude-plugin/plugin.json`).
 - `README.md` : mention obsolète des « commands », arbre de structure mal imbriqué, skill `/dispatch` absent de la liste.
