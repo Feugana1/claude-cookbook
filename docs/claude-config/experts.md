@@ -56,7 +56,7 @@ Install **exclusif** : un rôle générique et son override stack ne coexistent 
 | 4 UI / linter | UX web et mobile ; grep rapide (haiku) | `frontend` | `edge-anti-patterns` | — (`frontend` conservé) |
 | 5 Final gate | review avant commit | `reviewer` | `code-reviewer` | `mobile-code-reviewer` |
 | Transverse | investigation, tests | `analyzer`, `qa` | — | — |
-| Veille | observation continue d'un domaine, issues dédoublonnées | `cdn-watch`, `analytics-watch`, `health-watch`, `security-watch`, `billing-watch`, `cost-watch` (orchestrés par `/watch-all`) | — | — |
+| Veille | observation continue d'un domaine, issues dédoublonnées | `cdn-watch`, `analytics-watch`, `health-watch`, `jobs-watch`, `experience-watch`, `data-watch`, `email-watch`, `security-watch`, `billing-watch`, `cost-watch` (orchestrés par `/watch-all`) | — | — |
 
 Notes d'usage :
 - `product-strategist` est la gate d'entrée des **nouvelles features** (pas bugfix ni refactor). Sans vision produit (`PRODUCT.md` ou `docs/vision.md`), il rend `BLOCKED-SETUP`.

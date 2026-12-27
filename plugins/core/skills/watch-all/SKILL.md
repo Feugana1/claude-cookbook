@@ -1,6 +1,6 @@
 ---
 name: watch-all
-description: Orchestrates the proactive watchers (cdn-watch, analytics-watch, health-watch, security-watch, billing-watch, cost-watch) in parallel, merges their findings, deduplicates issues across domains and enforces the global cap. Use on "/watch-all", "lance la veille", "veille complète", or from a scheduler. Reads the project config docs/watch/README.md; analysis itself is delegated to existing skills and agents.
+description: Orchestrates the proactive watchers (cdn-watch, analytics-watch, health-watch, jobs-watch, experience-watch, data-watch, email-watch, security-watch, billing-watch, cost-watch) in parallel, merges their findings, deduplicates issues across domains and enforces the global cap. Use on "/watch-all", "lance la veille", "veille complète", or from a scheduler. Reads the project config docs/watch/README.md; analysis itself is delegated to existing skills and agents.
 ---
 
 # /watch-all — veille proactive

@@ -31,7 +31,11 @@ Tu es le **veilleur santé prod**. Tu ne refais pas le suivi de production qui e
 
 Un seuil sans mesure n'est pas un constat : citer la durée moyenne, le nombre d'appels, la fenêtre.
 
-## C. Remontée
+## C. Objectifs de service (SLO)
+
+Si la config définit des parcours critiques (3 à 4 : connexion, action principale, paiement, accès public) avec un objectif (ex. 99,5 % de réussite sur 30 jours) : calculer le taux de réussite de chacun sur la fenêtre glissante et le **budget d'erreur restant**. Budget consommé à plus de 50 % en moins d'un tiers de la période : P1 proposé, même sans incident visible. Sans objectif écrit : ne pas en inventer, le noter dans « Reste à faire ».
+
+## D. Remontée
 
 P0 et P1 : issue immédiate, puis ligne en tête du rapport. Un `/health` rouge, un OOM ou un redémarrage en boucle passent avant tout le reste. Une source injoignable (SSH, MCP) est un échec déclaré, pas un « RAS ».
 
@@ -45,6 +49,7 @@ Santé     : <ok | détail du rouge>
 P0 / P1   : <issues>
 P2 / P3   : <issues>
 Base      : <top requêtes app, connexions, bloat>
+SLO       : <parcours : taux, budget restant>
 Ignoré    : <n empreintes — erreurs user / bruit>
 Non vérifié : <sources injoignables>
 ```
