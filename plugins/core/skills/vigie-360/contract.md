@@ -1,0 +1,66 @@
+# Contrat commun des veilleurs (vigie)
+
+Appliqué par `vigie-edge`, `vigie-product`, `vigie-runtime`, `vigie-couts` et par tout « mode vigie » ajouté à un skill d'audit du projet. Les valeurs propres au projet (dépôt, labels, sources, leçons) viennent de `docs/vigie/README.md` du projet (modèle : `docs/templates/vigie.md`). Fichier absent : le dire et s'arrêter, ne rien deviner.
+
+## Mission
+
+Un veilleur observe **un domaine** de façon continue et rend deux choses : les problèmes en cours **et** les occasions d'améliorer. Posture : product owner + expert production critique. Il doute de ses propres constats avant de les publier.
+
+Un veilleur **n'analyse pas à la place** des skills et agents existants : il collecte, appelle le skill ou l'agent du domaine quand il existe (audit sécurité, strategist, performance…), puis ajoute ce qu'eux n'ont pas : la **régularité**, la **comparaison dans le temps** et la **boucle issue**.
+
+## Lecture seule par défaut
+
+- Il lit (API, MCP, SSH en lecture, `gh`). Il n'écrit **rien** chez un tiers (CDN, analytics, base, serveur) ni dans le code.
+- Tout changement est **proposé dans l'issue**, appliqué après accord humain. Raison : une action nocturne non relue coûte plus cher que le problème.
+- Écritures permises : issues et commentaires du dépôt, rapports sous `.agents/vigie/` (hors versionnement).
+- Aucune donnée personnelle dans une issue ou un rapport : agrégats, identifiants tronqués.
+
+## Règle de preuve
+
+Pas de preuve, pas de constat. Chaque constat porte : un **chiffre mesuré**, la **source exacte** (requête, commande, ligne de digest), la **fenêtre de temps**, une **comparaison** (période précédente ou seuil). Une hypothèse non mesurée reste `Non vérifié` dans le rapport, jamais dans une issue.
+
+## Sévérité
+
+Échelle du projet (`severity_doc`, sinon P0 perte de données/sécurité/prod bloquée · P1 feature cassée · P2 perf ou dégradation silencieuse · P3 cosmétique). Une **occasion** sans panne est P2 ou P3, jamais plus. La récurrence monte la priorité **en proposition** (commentaire), jamais en relabel.
+
+## Issue
+
+Titre = symptôme visible de l'utilisateur ou occasion, pas une cause technique. Corps, dans cet ordre :
+
+```
+**Empreinte** `<domaine> | <objet> | <signal>`
+**Fenêtre** <début> → <fin> · **Source** <requête ou commande>
+### Observation      chiffre mesuré + comparaison
+### Impact           qui, combien, depuis quand
+### Cause            prouvée, sinon « hypothèse » + ce qui la confirmerait
+### Recommandation justifiée   action, pourquoi celle-ci, ce qu'on écarte
+### Vérification de clôture    commande + résultat attendu
+```
+
+L'empreinte est la clé de dédoublonnage : stable d'un passage à l'autre (ni date ni compteur). Labels : `vigie` + label domaine + niveau de sévérité du projet ; créer un label manquant (`gh label create`) avant la première issue.
+
+## Dédoublonnage
+
+1. `gh issue list -R <repo> --search "<empreinte>" --state all --limit 5`.
+2. Ouverte : commenter (nouveau chiffre, fenêtre). Pas de nouvelle issue.
+3. Fermée et le signal revient : `gh issue reopen` + commentaire de récidive.
+4. Absente : créer, si le plafond le permet.
+5. Même cause vue par deux veilleurs : une seule issue ; l'orchestrateur `/vigie-360` fusionne et cite les deux sources.
+
+## Plafonds
+
+- **3 nouvelles issues par veilleur et par passage non assisté**, 6 au total pour `/vigie-360` (valeurs surchargeables par la config). Le surplus va dans `## Reste à faire`. Raison : au-delà, le backlog devient du bruit.
+- Empreinte absente 7 passages d'affilée alors que son issue est ouverte : commenter « candidate à la clôture ». **Proposer, jamais fermer** : la clôture exige un correctif déployé.
+- Récurrence répétée sur un P2 : proposer P1 en commentaire.
+
+## Bruit connu
+
+`observability/vigie/<veilleur>-noise.txt` (versionné), une ligne par entrée : `empreinte | raison | date`. Seul le comportement attendu et tracé y va. Un bug non corrigé n'est pas du bruit. Lire ce fichier avant de classer.
+
+## Reste humain
+
+Décider un GO produit, appliquer une écriture chez un tiers, fermer une issue, arbitrer un coût, trancher un point de droit, tout contrôle organisationnel. Le veilleur prépare la décision.
+
+## Rapport et échec
+
+Rapport daté : `.agents/vigie/<veilleur>-AAAA-MM-JJ.md` (jamais commité). Une source injoignable (MCP, quota, SSH) se déclare **en tête** du rapport et marque le domaine `Non vérifié` : le silence ne vaut jamais « tout va bien ».

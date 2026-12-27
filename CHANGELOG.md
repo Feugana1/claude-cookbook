@@ -3,6 +3,7 @@
 ## Unreleased
 
 ### Added
+- Veille proactive : agents `vigie-edge`, `vigie-product`, `vigie-runtime`, `vigie-couts` et skill `/vigie-360` (orchestration parallèle, plafond global, dédoublonnage inter-domaines). Contrat commun `plugins/core/skills/vigie-360/contract.md` (preuve, lecture seule, format d'issue, empreinte) ; modèle de configuration projet `docs/templates/vigie.md`. Les veilleurs délèguent aux experts existants.
 - `docs/architecture.md` : schémas mermaid (distribution marketplace → core / packs → projet, plugin vs bootstrap ; trois couches ; cycle d'une feature avec hooks, revue croisée, CI). Lié depuis README, AGENTS, setup et orchestration.
 - `docs/claude-config/orchestration.md` : choix de candidat par disponibilité/quota (Antigravity d'abord avec jetons, Copilot en début de mois, sinon premier disponible ; famille ≠ builder prime).
 - `docs/diagrams/` : cinématique de l'orchestration en HTML/SVG autonome (séquence du cycle feature avec fragment alt « famille ≠ builder » ; organigramme du choix de harnais). Style par défaut du skill diagram-design, restylable sur demande.

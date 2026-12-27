@@ -56,11 +56,13 @@ Install **exclusif** : un rôle générique et son override stack ne coexistent 
 | 4 UI / linter | UX web et mobile ; grep rapide (haiku) | `frontend` | `edge-anti-patterns` | — (`frontend` conservé) |
 | 5 Final gate | review avant commit | `reviewer` | `code-reviewer` | `mobile-code-reviewer` |
 | Transverse | investigation, tests | `analyzer`, `qa` | — | — |
+| Veille | observation continue d'un domaine, issues dédoublonnées | `vigie-edge`, `vigie-product`, `vigie-runtime`, `vigie-couts` (orchestrés par `/vigie-360`) | — | — |
 
 Notes d'usage :
 - `product-strategist` est la gate d'entrée des **nouvelles features** (pas bugfix ni refactor). Sans vision produit (`PRODUCT.md` ou `docs/vision.md`), il rend `BLOCKED-SETUP`.
 - `code-reviewer` / `mobile-code-reviewer` / `reviewer` **orchestrent** : ils lancent `scan-secu.sh` et lisent sa sortie, ils ne re-greppent pas.
 - Le reviewer final d'une PR doit venir d'une famille de modèle différente du builder : un modèle ne juge pas son propre travail. Détail et commande dans [`orchestration.md`](orchestration.md).
+- Les veilleurs `vigie-*` ne remplacent aucun expert : ils ajoutent la régularité, la comparaison dans le temps et la boucle issue, et délèguent l'analyse (`performance`, `product-strategist`, skill de suivi prod du projet). Contrat : `.claude/skills/vigie-360/contract.md` ; valeurs du projet : `docs/vigie/README.md` (modèle `docs/templates/vigie.md`).
 - Les experts domain (compta, marketplace, quotas…) sont **projet-spécifiques** : ils vivent dans le `.claude/agents/` du projet, jamais dans le cookbook.
 
 ## 5. Maintenance

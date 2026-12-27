@@ -47,7 +47,7 @@ plugins/
 ├── core/                            générique, aucune mention de stack
 │   ├── .claude-plugin/plugin.json   source unique de la version
 │   ├── agents/                      rôles génériques (1 fichier par use case)
-│   ├── skills/                      /feature /dispatch /pre-pr /secu /commit /pr /refactor /multi-agent /ai-config /prod-readiness
+│   ├── skills/                      /feature /dispatch /pre-pr /secu /commit /pr /refactor /multi-agent /ai-config /prod-readiness /vigie-360
 │   ├── hooks/                       precommit-check, lock-tests, agent-metrics
 │   └── scripts/                     scan-secu.sh + scan-secu.d/ (steps génériques),
 │                                    scan-ai-config, scan-prod-readiness, sbom, statusline
@@ -193,6 +193,7 @@ Le cookbook est **générique**. Chaque projet doit fournir :
 - `PRODUCT.md` (vision produit) et/ou `docs/vision.md`, `docs/roadmap.md`
 - `docs/competitive-benchmark/*.md` (si `product-strategist` utilisé)
 - `docs/design-system.md` (contrat UI lu par `frontend`, template `docs/templates/design-system.md`)
+- `docs/vigie/README.md` si les veilleurs `vigie-*` / `/vigie-360` sont utilisés (dépôt d'issues, labels, zone CDN, projets analytics/erreurs/base, leçons ; modèle `docs/templates/vigie.md`)
 - Docs domain : `docs/architecture.md`, `docs/database-neon.md`, `docs/storage-s3.md`, `docs/security-multitenant.md`, etc.
 - `docs/dev-changelog.md` si le projet veut un journal des features livrées (closure de `/feature`) ; sinon la closure note dans `docs/lessons.md`
 - Agents domain projet-specific (compta, marketplace, workflow custom, subscription, public routes, front-architect si UI-heavy, etc.)
