@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `plugins/core/socle-securite/` (v1.1.0) : catalogue de 202 contrôles en 22 domaines (`catalogue.json`), vérifieur de profil (`outils/verifier.mjs`), gardes à cliquet G00–G15 sans dépendance (`outils/gardes.mjs`, exemples ko/ok testés, exemption `socle-ok:<garde> <raison>`), modèles (profil, plan de traitement, CI).
+- scan-secu step 60 : lance `gardes.mjs` contre la base gelée du projet ; hausse = FAIL, outil en erreur = FAIL, sans base = WARN, socle absent = SKIP explicite. Cas de test dans `scripts/test-scan-secu-steps.sh`.
 - Veille proactive : agents `cdn-watch`, `analytics-watch`, `health-watch`, `jobs-watch`, `experience-watch`, `data-watch`, `email-watch`, `security-watch`, `billing-watch`, `cost-watch` et skill `/watch-all` (orchestration parallèle, plafond global, dédoublonnage inter-domaines). Contrat commun `plugins/core/skills/watch-all/contract.md` (preuve, lecture seule, format d'issue, empreinte) ; modèle de configuration projet `docs/templates/watch.md`. Les veilleurs délèguent aux experts existants.
 - `docs/architecture.md` : schémas mermaid (distribution marketplace → core / packs → projet, plugin vs bootstrap ; trois couches ; cycle d'une feature avec hooks, revue croisée, CI). Lié depuis README, AGENTS, setup et orchestration.
 - `docs/claude-config/orchestration.md` : choix de candidat par disponibilité/quota (Antigravity d'abord avec jetons, Copilot en début de mois, sinon premier disponible ; famille ≠ builder prime).

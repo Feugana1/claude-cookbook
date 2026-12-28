@@ -149,5 +149,31 @@ run_case step-53-expo-sensitive-logs.sh PASS package.json "$EXPO_PKG" src/a.ts '
 run_case step-58-expo-android-allowbackup.sh PASS package.json "$EXPO_PKG" app.json '{"expo":{"android":{"allowBackup":false}}}'
 run_case step-58-expo-android-allowbackup.sh WARN package.json "$EXPO_PKG" app.json '{"expo":{"android":{"allowBackup":true}}}'
 
+# step-60 lance gardes.mjs, qui lit `git ls-files` : la fixture doit être un dépôt.
+# socle_case <expected> <base: none|frozen> <chemin> <contenu>
+socle_case() {
+  local expected="$1" base="$2" rel="$3" content="$4" d got
+  d=$(mktemp -d)
+  mkdir -p "$d/$(dirname "$rel")" "$d/docs/security"
+  printf '%s\n' "$content" > "$d/$rel"
+  mkdir -p "$d/src"; printf 'export const ok = 1\n' > "$d/src/ok.ts"
+  (cd "$d" && git init -q && git add -A) >/dev/null 2>&1
+  [ "$base" = frozen ] && printf '{}\n' > "$d/docs/security/socle-gardes-base.json"
+  OUT=""
+  # shellcheck disable=SC1091
+  (cd "$d" && SOCLE_DIR="$PLUGINS/core/socle-securite" source "$PLUGINS/core/scripts/scan-secu.d/step-60-socle-gardes.sh" >/dev/null 2>&1; echo "$OUT") > "$d/.out"
+  got=$(tail -1 "$d/.out")
+  if [ "$got" = "$expected" ]; then
+    echo "  ok   step-60-socle-gardes.sh ($base) → $expected"
+  else
+    echo "  FAIL step-60-socle-gardes.sh ($base) : attendu $expected, obtenu '${got:-rien}'"; FAILED=$((FAILED + 1))
+  fi
+  rm -rf "$d"
+}
+SOCLE_KO='curl -sk https://example.com/'
+socle_case FAIL frozen scripts/install.sh "$SOCLE_KO"
+socle_case WARN none scripts/install.sh "$SOCLE_KO"
+socle_case PASS frozen scripts/install.sh 'curl -s https://example.com/'
+
 if [ "$FAILED" -gt 0 ]; then echo "$FAILED cas en échec"; exit 1; fi
 echo "tous les cas passent"

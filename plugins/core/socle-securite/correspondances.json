@@ -1,0 +1,1438 @@
+{
+  "iso27001": {
+    "version": "2022",
+    "clauses": [
+      {
+        "id": "4",
+        "titre": "Contexte, parties intéressées, périmètre. Le changement climatique se considère aussi (amendement 1 de 2024)",
+        "controles": ["ORG-01"]
+      },
+      {
+        "id": "5",
+        "titre": "Direction, politique, rôles",
+        "controles": ["ORG-01"]
+      },
+      {
+        "id": "6.1",
+        "titre": "Risques et plan de traitement",
+        "controles": ["GOU-01", "ORG-02"]
+      },
+      {
+        "id": "6.2",
+        "titre": "Objectifs mesurables",
+        "controles": ["ORG-03"]
+      },
+      {
+        "id": "6.3",
+        "titre": "Changements planifiés",
+        "controles": ["GOU-02"]
+      },
+      {
+        "id": "7",
+        "titre": "Compétences, sensibilisation, documents",
+        "controles": ["ORG-07"]
+      },
+      {
+        "id": "8",
+        "titre": "Exploitation des processus et appréciation des risques",
+        "controles": ["GOU-01", "INF-05"]
+      },
+      {
+        "id": "9.1",
+        "titre": "Mesure et surveillance",
+        "controles": ["ORG-03", "JOU-05"]
+      },
+      {
+        "id": "9.2",
+        "titre": "Audit interne",
+        "controles": ["ORG-04"]
+      },
+      {
+        "id": "9.3",
+        "titre": "Revue de direction",
+        "controles": ["ORG-03"]
+      },
+      {
+        "id": "10",
+        "titre": "Amélioration, non-conformités",
+        "controles": ["ORG-05", "INC-04"]
+      }
+    ],
+    "annexeA": [
+      {
+        "id": "A.5.1",
+        "titre": "Politiques de sécurité",
+        "controles": ["ORG-01"],
+        "soc2": ["CC1.1", "CC5.3"]
+      },
+      {
+        "id": "A.5.2",
+        "titre": "Rôles et responsabilités",
+        "controles": ["GOU-01", "ORG-01"],
+        "soc2": ["CC1.3"]
+      },
+      {
+        "id": "A.5.3",
+        "titre": "Séparation des tâches",
+        "controles": ["ACC-08", "CHA-01", "GOU-04", "ACC-13"],
+        "soc2": ["CC1.3", "CC5.1"]
+      },
+      {
+        "id": "A.5.4",
+        "titre": "Responsabilités de la direction",
+        "controles": ["ORG-01", "ORG-03"],
+        "soc2": ["CC1.1"]
+      },
+      {
+        "id": "A.5.5",
+        "titre": "Contact avec les autorités",
+        "controles": ["ORG-13", "INC-01", "DON-16"],
+        "soc2": ["CC2.3"]
+      },
+      {
+        "id": "A.5.6",
+        "titre": "Contact avec groupes spécialisés",
+        "controles": ["ORG-13"],
+        "soc2": ["CC2.3"]
+      },
+      {
+        "id": "A.5.7",
+        "titre": "Renseignement sur les menaces",
+        "controles": ["ORG-13", "CHA-06"],
+        "soc2": ["CC3.2"]
+      },
+      {
+        "id": "A.5.8",
+        "titre": "Sécurité en gestion de projet",
+        "controles": ["GOU-02"],
+        "soc2": ["CC3.1", "CC8.1"]
+      },
+      {
+        "id": "A.5.9",
+        "titre": "Inventaire des actifs",
+        "controles": ["ORG-09", "CHA-07", "EDG-05"],
+        "soc2": ["CC6.1"]
+      },
+      {
+        "id": "A.5.10",
+        "titre": "Utilisation correcte de l'information",
+        "controles": ["ORG-09", "ORG-08"],
+        "soc2": ["CC1.1"]
+      },
+      {
+        "id": "A.5.11",
+        "titre": "Restitution des actifs",
+        "controles": ["ORG-06"],
+        "soc2": ["CC6.5"]
+      },
+      {
+        "id": "A.5.12",
+        "titre": "Classification",
+        "controles": ["ORG-09", "DON-01"],
+        "soc2": ["C1.1"]
+      },
+      {
+        "id": "A.5.13",
+        "titre": "Étiquetage",
+        "controles": ["ORG-09"],
+        "soc2": ["C1.1"]
+      },
+      {
+        "id": "A.5.14",
+        "titre": "Transfert d'information",
+        "controles": ["CRY-03", "EDG-06", "DON-10", "ABU-05"],
+        "soc2": ["CC6.7", "C1.1"]
+      },
+      {
+        "id": "A.5.15",
+        "titre": "Contrôle d'accès",
+        "controles": ["ACC-01", "ACC-03", "ORG-11"],
+        "soc2": ["CC6.1", "CC6.3"]
+      },
+      {
+        "id": "A.5.16",
+        "titre": "Gestion des identités",
+        "controles": ["ORG-11", "ACC-07", "IDE-09", "IDE-16"],
+        "soc2": ["CC6.2"]
+      },
+      {
+        "id": "A.5.17",
+        "titre": "Informations d'authentification",
+        "controles": ["IDE-01", "IDE-02", "IDE-10", "IDE-13", "CHA-09"],
+        "soc2": ["CC6.1"]
+      },
+      {
+        "id": "A.5.18",
+        "titre": "Droits d'accès",
+        "controles": ["ORG-11", "ACC-07", "ACC-08", "IDE-14"],
+        "soc2": ["CC6.2", "CC6.3"]
+      },
+      {
+        "id": "A.5.19",
+        "titre": "Sécurité avec les fournisseurs",
+        "controles": ["DON-10", "ORG-10"],
+        "soc2": ["CC9.2"]
+      },
+      {
+        "id": "A.5.20",
+        "titre": "Sécurité dans les accords fournisseurs",
+        "controles": ["DON-10", "DON-11", "JUR-11"],
+        "soc2": ["CC9.2", "P6.1"]
+      },
+      {
+        "id": "A.5.21",
+        "titre": "Chaîne d'approvisionnement TIC",
+        "controles": ["CHA-03", "CHA-05", "CHA-07", "CLI-02"],
+        "soc2": ["CC9.2"]
+      },
+      {
+        "id": "A.5.22",
+        "titre": "Suivi des services fournisseurs",
+        "controles": ["ORG-10", "DON-10"],
+        "soc2": ["CC9.2"]
+      },
+      {
+        "id": "A.5.23",
+        "titre": "Services cloud",
+        "controles": ["ORG-10", "EDG-01", "JUR-02", "CON-07", "DON-18"],
+        "soc2": ["CC9.2"]
+      },
+      {
+        "id": "A.5.24",
+        "titre": "Planification des incidents",
+        "controles": ["INC-01"],
+        "soc2": ["CC7.3", "CC7.4"]
+      },
+      {
+        "id": "A.5.25",
+        "titre": "Évaluation des événements",
+        "controles": ["INC-01", "JOU-05"],
+        "soc2": ["CC7.3"]
+      },
+      {
+        "id": "A.5.26",
+        "titre": "Réponse aux incidents",
+        "controles": ["INC-01", "INC-02", "DIS-06", "INC-05"],
+        "soc2": ["CC7.4"]
+      },
+      {
+        "id": "A.5.27",
+        "titre": "Retour d'expérience",
+        "controles": ["INC-04"],
+        "soc2": ["CC7.5"]
+      },
+      {
+        "id": "A.5.28",
+        "titre": "Collecte de preuves",
+        "controles": ["JOU-01", "JOU-02", "INC-01", "INC-05"],
+        "soc2": ["CC7.4"]
+      },
+      {
+        "id": "A.5.29",
+        "titre": "Sécurité en cas de perturbation",
+        "controles": ["CON-05", "INC-02", "CON-07"],
+        "soc2": ["A1.2", "CC9.1"]
+      },
+      {
+        "id": "A.5.30",
+        "titre": "Préparation TIC à la continuité",
+        "controles": ["CON-01", "CON-04", "INF-10", "DIS-03"],
+        "soc2": ["A1.2", "A1.3"]
+      },
+      {
+        "id": "A.5.31",
+        "titre": "Exigences légales",
+        "controles": ["JUR-01", "PAY-05", "JUR-08", "JUR-10", "JUR-12"],
+        "soc2": ["CC2.3", "P1.1"]
+      },
+      {
+        "id": "A.5.32",
+        "titre": "Propriété intellectuelle",
+        "controles": ["ORG-12"],
+        "soc2": ["CC1.1"]
+      },
+      {
+        "id": "A.5.33",
+        "titre": "Protection des enregistrements",
+        "controles": ["JOU-02", "PAY-05", "PAY-06"],
+        "soc2": ["CC6.5", "P4.2"]
+      },
+      {
+        "id": "A.5.34",
+        "titre": "Vie privée et données personnelles",
+        "controles": [
+          "DON-01",
+          "DON-02",
+          "DON-03",
+          "DON-05",
+          "DON-06",
+          "DON-13",
+          "DON-14",
+          "DON-15"
+        ],
+        "soc2": ["P1 à P8"]
+      },
+      {
+        "id": "A.5.35",
+        "titre": "Revue indépendante",
+        "controles": ["GOU-04", "ORG-04"],
+        "soc2": ["CC4.1"]
+      },
+      {
+        "id": "A.5.36",
+        "titre": "Conformité aux politiques",
+        "controles": ["GOU-03", "ORG-05"],
+        "soc2": ["CC4.1", "CC4.2"]
+      },
+      {
+        "id": "A.5.37",
+        "titre": "Procédures d'exploitation documentées",
+        "controles": ["INF-05", "GOU-03"],
+        "soc2": ["CC5.3"]
+      },
+      {
+        "id": "A.6.1",
+        "titre": "Sélection des candidats",
+        "controles": ["ORG-06"],
+        "soc2": ["CC1.4"]
+      },
+      {
+        "id": "A.6.2",
+        "titre": "Conditions d'emploi",
+        "controles": ["ORG-06"],
+        "soc2": ["CC1.4"]
+      },
+      {
+        "id": "A.6.3",
+        "titre": "Sensibilisation et formation",
+        "controles": ["ORG-07"],
+        "soc2": ["CC1.4", "CC2.2"]
+      },
+      {
+        "id": "A.6.4",
+        "titre": "Processus disciplinaire",
+        "controles": ["ORG-06"],
+        "soc2": ["CC1.5"]
+      },
+      {
+        "id": "A.6.5",
+        "titre": "Responsabilités après la fin du contrat",
+        "controles": ["ORG-06"],
+        "soc2": ["CC1.4"]
+      },
+      {
+        "id": "A.6.6",
+        "titre": "Confidentialité",
+        "controles": ["ORG-06"],
+        "soc2": ["C1.1"]
+      },
+      {
+        "id": "A.6.7",
+        "titre": "Travail à distance",
+        "controles": ["ORG-08"],
+        "soc2": ["CC6.7"]
+      },
+      {
+        "id": "A.6.8",
+        "titre": "Signalement des événements",
+        "controles": ["INC-03", "INC-01"],
+        "soc2": ["CC7.3"]
+      },
+      {
+        "id": "A.7.1",
+        "titre": "Périmètres de sécurité physique",
+        "controles": ["ORG-10"],
+        "soc2": ["CC6.4"]
+      },
+      {
+        "id": "A.7.2",
+        "titre": "Accès physiques",
+        "controles": ["ORG-10"],
+        "soc2": ["CC6.4"]
+      },
+      {
+        "id": "A.7.3",
+        "titre": "Sécurisation des bureaux et locaux",
+        "controles": ["ORG-08", "ORG-10"],
+        "soc2": ["CC6.4"]
+      },
+      {
+        "id": "A.7.4",
+        "titre": "Surveillance physique",
+        "controles": ["ORG-10"],
+        "soc2": ["CC6.4"]
+      },
+      {
+        "id": "A.7.5",
+        "titre": "Menaces physiques et environnementales",
+        "controles": ["ORG-10"],
+        "soc2": ["A1.2"]
+      },
+      {
+        "id": "A.7.6",
+        "titre": "Travail en zones sécurisées",
+        "controles": ["ORG-10"],
+        "soc2": ["CC6.4"]
+      },
+      {
+        "id": "A.7.7",
+        "titre": "Bureau propre, écran vide",
+        "controles": ["ORG-08"],
+        "soc2": ["CC6.4"]
+      },
+      {
+        "id": "A.7.8",
+        "titre": "Emplacement et protection du matériel",
+        "controles": ["ORG-10", "ORG-08"],
+        "soc2": ["A1.2"]
+      },
+      {
+        "id": "A.7.9",
+        "titre": "Sécurité des actifs hors locaux",
+        "controles": ["ORG-08"],
+        "soc2": ["CC6.7"]
+      },
+      {
+        "id": "A.7.10",
+        "titre": "Supports de stockage",
+        "controles": ["ORG-08", "ORG-10"],
+        "soc2": ["CC6.5"]
+      },
+      {
+        "id": "A.7.11",
+        "titre": "Services généraux",
+        "controles": ["ORG-10"],
+        "soc2": ["A1.2"]
+      },
+      {
+        "id": "A.7.12",
+        "titre": "Sécurité du câblage",
+        "controles": ["ORG-10"],
+        "soc2": ["A1.2"]
+      },
+      {
+        "id": "A.7.13",
+        "titre": "Maintenance du matériel",
+        "controles": ["ORG-10"],
+        "soc2": ["A1.2"]
+      },
+      {
+        "id": "A.7.14",
+        "titre": "Mise au rebut du matériel",
+        "controles": ["ORG-08", "ORG-10"],
+        "soc2": ["CC6.5"]
+      },
+      {
+        "id": "A.8.1",
+        "titre": "Terminaux utilisateurs",
+        "controles": ["ORG-08"],
+        "soc2": ["CC6.7"]
+      },
+      {
+        "id": "A.8.2",
+        "titre": "Accès à privilèges",
+        "controles": ["IDE-06", "ACC-09", "EDG-01", "ORG-11", "SEC-05", "SEC-06", "ACC-13"],
+        "soc2": ["CC6.2", "CC6.3"]
+      },
+      {
+        "id": "A.8.3",
+        "titre": "Restriction d'accès à l'information",
+        "controles": ["ACC-01", "ACC-02", "ACC-03", "ACC-04", "ACC-05", "ACC-12", "ACC-14"],
+        "soc2": ["CC6.1"]
+      },
+      {
+        "id": "A.8.4",
+        "titre": "Accès au code source",
+        "controles": ["CHA-01", "ORG-11", "CHA-09"],
+        "soc2": ["CC6.1", "CC8.1"]
+      },
+      {
+        "id": "A.8.5",
+        "titre": "Authentification sécurisée",
+        "controles": ["IDE-03", "IDE-05", "IDE-06", "IDE-07", "IDE-08"],
+        "soc2": ["CC6.1"]
+      },
+      {
+        "id": "A.8.6",
+        "titre": "Dimensionnement",
+        "controles": ["INJ-08", "IA-04", "INC-02", "DIS-01", "DIS-02", "DIS-05"],
+        "soc2": ["A1.1"]
+      },
+      {
+        "id": "A.8.7",
+        "titre": "Protection contre les malwares",
+        "controles": ["FIC-02", "FIC-03", "ORG-08"],
+        "soc2": ["CC6.8"]
+      },
+      {
+        "id": "A.8.8",
+        "titre": "Gestion des vulnérabilités techniques",
+        "controles": ["CHA-06", "INF-07"],
+        "soc2": ["CC7.1"]
+      },
+      {
+        "id": "A.8.9",
+        "titre": "Gestion de la configuration",
+        "controles": ["INF-05", "INF-10", "EDG-07", "API-09"],
+        "soc2": ["CC7.1", "CC8.1"]
+      },
+      {
+        "id": "A.8.10",
+        "titre": "Suppression d'information",
+        "controles": ["DON-02", "DON-03", "DON-04"],
+        "soc2": ["P4.3", "CC6.5"]
+      },
+      {
+        "id": "A.8.11",
+        "titre": "Masquage des données",
+        "controles": ["JOU-03", "IA-03", "DON-12"],
+        "soc2": ["C1.1"]
+      },
+      {
+        "id": "A.8.12",
+        "titre": "Prévention des fuites de données",
+        "controles": ["SEC-01", "DON-07", "EDG-04", "ABU-07", "CLI-03"],
+        "soc2": ["C1.1", "CC6.7"]
+      },
+      {
+        "id": "A.8.13",
+        "titre": "Sauvegarde des informations",
+        "controles": ["CON-01", "CON-02", "CON-03"],
+        "soc2": ["A1.2", "A1.3"]
+      },
+      {
+        "id": "A.8.14",
+        "titre": "Redondance des moyens",
+        "controles": ["DIS-07", "CON-04", "DIS-03"],
+        "soc2": ["A1.2"]
+      },
+      {
+        "id": "A.8.15",
+        "titre": "Journalisation",
+        "controles": ["JOU-01", "JOU-02", "JOU-03", "INF-09"],
+        "soc2": ["CC7.2"]
+      },
+      {
+        "id": "A.8.16",
+        "titre": "Activités de surveillance",
+        "controles": ["JOU-05", "CON-06", "INF-09", "ABU-07", "DIS-04"],
+        "soc2": ["CC7.2", "A1.1"]
+      },
+      {
+        "id": "A.8.17",
+        "titre": "Synchronisation des horloges",
+        "controles": ["INF-09"],
+        "soc2": ["CC7.2"]
+      },
+      {
+        "id": "A.8.18",
+        "titre": "Utilitaires à privilèges",
+        "controles": ["INF-01", "ORG-11", "SEC-06"],
+        "soc2": ["CC6.1"]
+      },
+      {
+        "id": "A.8.19",
+        "titre": "Installation de logiciels",
+        "controles": ["INF-05", "INF-07"],
+        "soc2": ["CC8.1"]
+      },
+      {
+        "id": "A.8.20",
+        "titre": "Sécurité des réseaux",
+        "controles": ["INF-02", "INF-04", "INF-06"],
+        "soc2": ["CC6.6"]
+      },
+      {
+        "id": "A.8.21",
+        "titre": "Sécurité des services réseau",
+        "controles": ["EDG-02", "EDG-03", "EDG-05"],
+        "soc2": ["CC6.6"]
+      },
+      {
+        "id": "A.8.22",
+        "titre": "Cloisonnement des réseaux",
+        "controles": ["INF-03", "INF-08"],
+        "soc2": ["CC6.6"]
+      },
+      {
+        "id": "A.8.23",
+        "titre": "Filtrage web",
+        "controles": ["ORG-08"],
+        "soc2": ["CC6.7"]
+      },
+      {
+        "id": "A.8.24",
+        "titre": "Utilisation de la cryptographie",
+        "controles": ["CRY-01", "CRY-03", "CRY-04", "CRY-05", "CRY-06"],
+        "soc2": ["CC6.1", "CC6.7"]
+      },
+      {
+        "id": "A.8.25",
+        "titre": "Cycle de développement sécurisé",
+        "controles": ["GOU-02", "CHA-01", "CHA-02"],
+        "soc2": ["CC8.1"]
+      },
+      {
+        "id": "A.8.26",
+        "titre": "Exigences de sécurité des applications",
+        "controles": ["INJ-05", "INJ-07", "API-01", "API-04", "ACC-11", "IDE-17"],
+        "soc2": ["CC6.1", "CC8.1"]
+      },
+      {
+        "id": "A.8.27",
+        "titre": "Architecture et principes d'ingénierie",
+        "controles": ["ACC-01", "GOU-02"],
+        "soc2": ["CC8.1"]
+      },
+      {
+        "id": "A.8.28",
+        "titre": "Codage sécurisé",
+        "controles": ["INJ-01", "INJ-02", "JOU-04", "CHA-02", "INJ-11", "INJ-12"],
+        "soc2": ["CC8.1"]
+      },
+      {
+        "id": "A.8.29",
+        "titre": "Tests de sécurité",
+        "controles": ["CHA-01", "ACC-05", "GOU-04"],
+        "soc2": ["CC4.1", "CC7.1"]
+      },
+      {
+        "id": "A.8.30",
+        "titre": "Développement externalisé",
+        "controles": [],
+        "soc2": ["CC9.2"],
+        "note": "Applicable si un prestataire écrit du code : ORG-06 et DON-10 le couvrent alors. Sinon, motiver l'exclusion."
+      },
+      {
+        "id": "A.8.31",
+        "titre": "Séparation développement, test, production",
+        "controles": ["SEC-03"],
+        "soc2": ["CC8.1"]
+      },
+      {
+        "id": "A.8.32",
+        "titre": "Gestion des changements",
+        "controles": ["CHA-01", "INF-05", "CHA-10"],
+        "soc2": ["CC8.1"]
+      },
+      {
+        "id": "A.8.33",
+        "titre": "Informations de test",
+        "controles": ["SEC-03", "DON-12"],
+        "soc2": ["CC8.1", "C1.1"]
+      },
+      {
+        "id": "A.8.34",
+        "titre": "Protection pendant les audits",
+        "controles": ["GOU-04"],
+        "soc2": ["CC4.1"]
+      }
+    ]
+  },
+  "couverture": [
+    {
+      "id": "asvs",
+      "titre": "OWASP ASVS 5.0, chapitres",
+      "elements": [
+        {
+          "id": "V1",
+          "titre": "Encodage et assainissement",
+          "controles": ["INJ-01", "INJ-02", "INJ-04", "INJ-11", "INJ-12"]
+        },
+        {
+          "id": "V2",
+          "titre": "Validation et logique métier",
+          "controles": ["INJ-05", "ACC-10", "ACC-11", "INJ-08"]
+        },
+        {
+          "id": "V3",
+          "titre": "Navigateur",
+          "controles": ["INJ-03", "INJ-07", "INJ-09", "INJ-10", "CLI-01", "CLI-02"]
+        },
+        {
+          "id": "V4",
+          "titre": "API et services web",
+          "controles": ["API-01", "API-08", "API-09", "ACC-14"]
+        },
+        {
+          "id": "V5",
+          "titre": "Fichiers",
+          "controles": ["FIC-01", "FIC-02", "FIC-03", "FIC-04", "FIC-05", "FIC-06"]
+        },
+        {
+          "id": "V6",
+          "titre": "Authentification",
+          "controles": ["IDE-01", "IDE-02", "IDE-03", "IDE-06", "IDE-13", "IDE-15", "IDE-18"]
+        },
+        {
+          "id": "V7",
+          "titre": "Sessions",
+          "controles": ["IDE-07", "IDE-08", "IDE-09", "IDE-12", "IDE-14"]
+        },
+        {
+          "id": "V8",
+          "titre": "Autorisation",
+          "controles": ["ACC-01", "ACC-02", "ACC-03", "ACC-05", "ACC-07", "ACC-12"]
+        },
+        {
+          "id": "V9",
+          "titre": "Jetons autoportés",
+          "controles": ["IDE-17"]
+        },
+        {
+          "id": "V10",
+          "titre": "OAuth et OIDC",
+          "controles": ["API-06", "IDE-11", "IDE-16"]
+        },
+        {
+          "id": "V11",
+          "titre": "Cryptographie",
+          "controles": ["CRY-01", "CRY-02", "CRY-04", "CRY-05", "CRY-06"]
+        },
+        {
+          "id": "V12",
+          "titre": "Communications",
+          "controles": ["CRY-03", "EDG-02", "EDG-08"]
+        },
+        {
+          "id": "V13",
+          "titre": "Configuration",
+          "controles": ["SEC-01", "SEC-02", "SEC-05", "INF-03", "API-04"]
+        },
+        {
+          "id": "V14",
+          "titre": "Protection des données",
+          "controles": ["DON-07", "CLI-03", "EDG-04"]
+        },
+        {
+          "id": "V15",
+          "titre": "Architecture et code sûrs",
+          "controles": ["GOU-02", "CHA-05", "CHA-06", "DIS-01", "DIS-03"]
+        },
+        {
+          "id": "V16",
+          "titre": "Journaux et erreurs",
+          "controles": ["JOU-01", "JOU-02", "JOU-03", "JOU-04"]
+        },
+        {
+          "id": "V17",
+          "titre": "WebRTC",
+          "controles": [],
+          "note": "Hors du socle : évaluer le chapitre entier si le produit fait de l'audio ou de la vidéo en direct."
+        }
+      ]
+    },
+    {
+      "id": "top10",
+      "titre": "OWASP Top 10:2025",
+      "elements": [
+        {
+          "id": "A01",
+          "titre": "Contrôle d'accès",
+          "controles": ["ACC-01", "ACC-02", "ACC-03", "ACC-05", "API-04"]
+        },
+        {
+          "id": "A02",
+          "titre": "Mauvaise configuration",
+          "controles": ["INF-01", "INJ-09", "API-09", "EDG-07"]
+        },
+        {
+          "id": "A03",
+          "titre": "Chaîne logicielle",
+          "controles": ["CHA-03", "CHA-05", "CHA-06", "CHA-07", "CHA-09"]
+        },
+        {
+          "id": "A04",
+          "titre": "Cryptographie",
+          "controles": ["CRY-01", "CRY-03", "CRY-04"]
+        },
+        {
+          "id": "A05",
+          "titre": "Injection",
+          "controles": ["INJ-01", "INJ-02", "INJ-04", "INJ-11"]
+        },
+        {
+          "id": "A06",
+          "titre": "Conception non sûre",
+          "controles": ["GOU-02", "ACC-11", "ABU-03"]
+        },
+        {
+          "id": "A07",
+          "titre": "Authentification",
+          "controles": ["IDE-03", "IDE-05", "IDE-06", "IDE-13"]
+        },
+        {
+          "id": "A08",
+          "titre": "Intégrité logicielle et des données",
+          "controles": ["API-01", "CHA-04", "CHA-10", "CLI-05"]
+        },
+        {
+          "id": "A09",
+          "titre": "Journalisation et alertes",
+          "controles": ["JOU-01", "JOU-05", "INF-09"]
+        },
+        {
+          "id": "A10",
+          "titre": "Conditions exceptionnelles",
+          "controles": ["JOU-04", "FIC-03", "DIS-01", "DIS-03"]
+        }
+      ]
+    },
+    {
+      "id": "api-top10",
+      "titre": "OWASP API Security Top 10:2023",
+      "elements": [
+        {
+          "id": "API1",
+          "titre": "Accès à un objet",
+          "controles": ["ACC-03", "ACC-05"]
+        },
+        {
+          "id": "API2",
+          "titre": "Authentification",
+          "controles": ["IDE-03", "IDE-05", "IDE-17", "API-05"]
+        },
+        {
+          "id": "API3",
+          "titre": "Accès à une propriété d'objet",
+          "controles": ["ACC-14", "INJ-05"]
+        },
+        {
+          "id": "API4",
+          "titre": "Consommation de ressources",
+          "controles": ["DIS-01", "DIS-02", "INJ-08"]
+        },
+        {
+          "id": "API5",
+          "titre": "Accès à une fonction",
+          "controles": ["ACC-01", "ACC-08"]
+        },
+        {
+          "id": "API6",
+          "titre": "Flux métier sensibles",
+          "controles": ["ABU-04", "ABU-05", "ABU-08"]
+        },
+        {
+          "id": "API7",
+          "titre": "SSRF",
+          "controles": ["API-04"]
+        },
+        {
+          "id": "API8",
+          "titre": "Mauvaise configuration",
+          "controles": ["INJ-09", "INJ-10"]
+        },
+        {
+          "id": "API9",
+          "titre": "Inventaire",
+          "controles": ["API-09"]
+        },
+        {
+          "id": "API10",
+          "titre": "Confiance dans les API tierces",
+          "controles": ["API-01", "API-03", "DIS-03"]
+        }
+      ]
+    },
+    {
+      "id": "llm-top10",
+      "titre": "OWASP LLM Top 10:2025",
+      "elements": [
+        {
+          "id": "LLM01",
+          "titre": "Injection de consigne",
+          "controles": ["IA-01", "IA-07"]
+        },
+        {
+          "id": "LLM02",
+          "titre": "Divulgation",
+          "controles": ["IA-03", "IA-08"]
+        },
+        {
+          "id": "LLM03",
+          "titre": "Chaîne d'approvisionnement",
+          "controles": ["IA-09", "IA-10", "CHA-05"]
+        },
+        {
+          "id": "LLM04",
+          "titre": "Empoisonnement",
+          "controles": ["IA-07", "IA-08"]
+        },
+        {
+          "id": "LLM05",
+          "titre": "Sortie mal traitée",
+          "controles": ["IA-06"]
+        },
+        {
+          "id": "LLM06",
+          "titre": "Autonomie excessive",
+          "controles": ["IA-02", "IA-09"]
+        },
+        {
+          "id": "LLM07",
+          "titre": "Fuite de la consigne système",
+          "controles": ["IA-01", "SEC-01"]
+        },
+        {
+          "id": "LLM08",
+          "titre": "Vecteurs et plongements",
+          "controles": ["IA-08"]
+        },
+        {
+          "id": "LLM09",
+          "titre": "Désinformation",
+          "controles": ["IA-05", "IA-07"]
+        },
+        {
+          "id": "LLM10",
+          "titre": "Consommation sans limite",
+          "controles": ["IA-04", "DIS-02"]
+        }
+      ]
+    },
+    {
+      "id": "csf",
+      "titre": "NIST Cybersecurity Framework 2.0, catégories",
+      "elements": [
+        {
+          "id": "GV.OC",
+          "titre": "Contexte de l'organisation",
+          "controles": ["ORG-01", "JUR-01"]
+        },
+        {
+          "id": "GV.RM",
+          "titre": "Stratégie de risque",
+          "controles": ["GOU-01"]
+        },
+        {
+          "id": "GV.RR",
+          "titre": "Rôles et responsabilités",
+          "controles": ["ORG-01", "ORG-06"]
+        },
+        {
+          "id": "GV.PO",
+          "titre": "Politique",
+          "controles": ["ORG-01"]
+        },
+        {
+          "id": "GV.OV",
+          "titre": "Supervision",
+          "controles": ["ORG-03", "ORG-04"]
+        },
+        {
+          "id": "GV.SC",
+          "titre": "Chaîne d'approvisionnement",
+          "controles": ["DON-10", "ORG-10", "CON-07"]
+        },
+        {
+          "id": "ID.AM",
+          "titre": "Actifs",
+          "controles": ["ORG-09", "CHA-07", "API-09"]
+        },
+        {
+          "id": "ID.RA",
+          "titre": "Appréciation des risques",
+          "controles": ["GOU-01", "GOU-02", "CHA-06"]
+        },
+        {
+          "id": "ID.IM",
+          "titre": "Amélioration",
+          "controles": ["INC-04", "ORG-05"]
+        },
+        {
+          "id": "PR.AA",
+          "titre": "Identité et accès",
+          "controles": ["IDE-06", "ACC-01", "ORG-11", "SEC-06"]
+        },
+        {
+          "id": "PR.AT",
+          "titre": "Formation",
+          "controles": ["ORG-07"]
+        },
+        {
+          "id": "PR.DS",
+          "titre": "Données",
+          "controles": ["CRY-03", "CRY-04", "CON-02", "DON-12"]
+        },
+        {
+          "id": "PR.PS",
+          "titre": "Plateformes",
+          "controles": ["INF-01", "INF-07", "CHA-02", "INF-05"]
+        },
+        {
+          "id": "PR.IR",
+          "titre": "Résilience technique",
+          "controles": ["INF-08", "DIS-01", "DIS-05"]
+        },
+        {
+          "id": "DE.CM",
+          "titre": "Surveillance continue",
+          "controles": ["JOU-05", "INF-09", "DIS-04", "CON-06"]
+        },
+        {
+          "id": "DE.AE",
+          "titre": "Analyse des évènements",
+          "controles": ["JOU-05", "ABU-07"]
+        },
+        {
+          "id": "RS.MA",
+          "titre": "Gestion de l'incident",
+          "controles": ["INC-01"]
+        },
+        {
+          "id": "RS.AN",
+          "titre": "Analyse",
+          "controles": ["INC-01", "JOU-02"]
+        },
+        {
+          "id": "RS.CO",
+          "titre": "Communication",
+          "controles": ["INC-01", "DIS-06"]
+        },
+        {
+          "id": "RS.MI",
+          "titre": "Limitation",
+          "controles": ["INC-02", "IDE-08"]
+        },
+        {
+          "id": "RC.RP",
+          "titre": "Reprise",
+          "controles": ["CON-01", "CON-04", "INF-10"]
+        },
+        {
+          "id": "RC.CO",
+          "titre": "Communication de reprise",
+          "controles": ["DIS-06"]
+        }
+      ]
+    },
+    {
+      "id": "cis",
+      "titre": "CIS Controls v8.1",
+      "elements": [
+        {
+          "id": "1",
+          "titre": "Inventaire du matériel",
+          "controles": ["ORG-09"]
+        },
+        {
+          "id": "2",
+          "titre": "Inventaire logiciel",
+          "controles": ["CHA-07", "ORG-09"]
+        },
+        {
+          "id": "3",
+          "titre": "Protection des données",
+          "controles": ["DON-01", "DON-02", "CRY-04", "ORG-08"]
+        },
+        {
+          "id": "4",
+          "titre": "Configuration sûre",
+          "controles": ["INF-01", "INF-10", "EDG-07"]
+        },
+        {
+          "id": "5",
+          "titre": "Gestion des comptes",
+          "controles": ["ORG-11", "ORG-06", "SEC-06"]
+        },
+        {
+          "id": "6",
+          "titre": "Gestion des accès",
+          "controles": ["IDE-06", "ORG-11", "ACC-07"]
+        },
+        {
+          "id": "7",
+          "titre": "Vulnérabilités",
+          "controles": ["CHA-06", "INF-07"]
+        },
+        {
+          "id": "8",
+          "titre": "Journaux",
+          "controles": ["JOU-01", "INF-09"]
+        },
+        {
+          "id": "9",
+          "titre": "E-mail et navigateur",
+          "controles": ["EDG-06", "ORG-08"]
+        },
+        {
+          "id": "10",
+          "titre": "Logiciels malveillants",
+          "controles": ["FIC-03", "ORG-08"]
+        },
+        {
+          "id": "11",
+          "titre": "Récupération",
+          "controles": ["CON-01", "CON-02", "CON-03"]
+        },
+        {
+          "id": "12",
+          "titre": "Réseau",
+          "controles": ["INF-02", "INF-06", "EDG-05"]
+        },
+        {
+          "id": "13",
+          "titre": "Surveillance réseau",
+          "controles": ["EDG-03", "INF-09"]
+        },
+        {
+          "id": "14",
+          "titre": "Formation",
+          "controles": ["ORG-07"]
+        },
+        {
+          "id": "15",
+          "titre": "Fournisseurs",
+          "controles": ["DON-10", "ORG-10"]
+        },
+        {
+          "id": "16",
+          "titre": "Sécurité applicative",
+          "controles": ["GOU-02", "CHA-01", "CHA-02"]
+        },
+        {
+          "id": "17",
+          "titre": "Réponse à incident",
+          "controles": ["INC-01", "INC-02", "INC-05"]
+        },
+        {
+          "id": "18",
+          "titre": "Tests d'intrusion",
+          "controles": ["GOU-04"]
+        }
+      ]
+    },
+    {
+      "id": "rgpd",
+      "titre": "RGPD, obligations principales",
+      "elements": [
+        {
+          "id": "5",
+          "titre": "Principes et preuve",
+          "controles": ["DON-01", "DON-02", "GOU-05"]
+        },
+        {
+          "id": "6-7",
+          "titre": "Base légale et consentement",
+          "controles": ["DON-06", "DON-13"]
+        },
+        {
+          "id": "8",
+          "titre": "Enfants",
+          "controles": ["DON-09"]
+        },
+        {
+          "id": "9",
+          "titre": "Données sensibles",
+          "controles": ["DON-08"]
+        },
+        {
+          "id": "12-14",
+          "titre": "Information",
+          "controles": ["DON-13"]
+        },
+        {
+          "id": "15-20",
+          "titre": "Accès, rectification, effacement, portabilité",
+          "controles": ["DON-03", "DON-05", "DON-14"]
+        },
+        {
+          "id": "21-22",
+          "titre": "Opposition et décision automatisée",
+          "controles": ["DON-14", "DON-15", "DON-17"]
+        },
+        {
+          "id": "25",
+          "titre": "Dès la conception",
+          "controles": ["DON-15", "GOU-02"]
+        },
+        {
+          "id": "26-28",
+          "titre": "Responsables conjoints et sous-traitants",
+          "controles": ["DON-10", "DON-11"]
+        },
+        {
+          "id": "30",
+          "titre": "Registre",
+          "controles": ["DON-01"]
+        },
+        {
+          "id": "32",
+          "titre": "Sécurité",
+          "controles": ["CRY-03", "CON-01", "GOU-04"]
+        },
+        {
+          "id": "33-34",
+          "titre": "Violations",
+          "controles": ["INC-01"]
+        },
+        {
+          "id": "35-36",
+          "titre": "Analyse d'impact",
+          "controles": ["DON-15", "DON-08"]
+        },
+        {
+          "id": "37-39",
+          "titre": "Délégué",
+          "controles": ["ORG-01"]
+        },
+        {
+          "id": "44-49",
+          "titre": "Transferts",
+          "controles": ["DON-18", "DON-10", "JUR-04"]
+        }
+      ]
+    }
+  ],
+  "labels": [
+    {
+      "id": "double-authentification",
+      "texte": "Double authentification disponible",
+      "nature": "fait",
+      "attestation": "aucune",
+      "controles": ["IDE-18", "IDE-05"],
+      "limite": "Dire « obligatoire » seulement si elle l'est."
+    },
+    {
+      "id": "isolation",
+      "texte": "Données de chaque client isolées",
+      "nature": "fait",
+      "attestation": "aucune",
+      "controles": ["ACC-02", "ACC-03", "ACC-05"],
+      "limite": "Exige le test croisé, pas seulement la règle de code."
+    },
+    {
+      "id": "chiffrement-transit",
+      "texte": "Échanges chiffrés (TLS)",
+      "nature": "fait",
+      "attestation": "aucune",
+      "controles": ["CRY-03", "EDG-08"],
+      "limite": "Ne pas écrire « chiffrement de bout en bout » : l'éditeur peut lire les données."
+    },
+    {
+      "id": "sauvegardes",
+      "texte": "Sauvegardes chiffrées, restauration testée",
+      "nature": "fait",
+      "attestation": "aucune",
+      "controles": ["CON-01", "CON-02", "CON-03"],
+      "limite": "Donner la date du dernier essai."
+    },
+    {
+      "id": "hebergement-europe",
+      "texte": "Données hébergées en Europe",
+      "nature": "fait",
+      "attestation": "aucune",
+      "controles": ["DON-18", "DON-10"],
+      "limite": "Jamais « 100 % UE » si un sous-traitant est ailleurs."
+    },
+    {
+      "id": "sous-traitants",
+      "texte": "Accord de traitement et liste des sous-traitants disponibles",
+      "nature": "fait",
+      "attestation": "aucune",
+      "controles": ["DON-10", "DON-11"],
+      "limite": "Publier la liste ou la fournir sur demande, et le dire."
+    },
+    {
+      "id": "rgpd",
+      "texte": "Conçu pour respecter le RGPD",
+      "nature": "auto-évaluation",
+      "attestation": "rapport",
+      "controles": [
+        "DON-01",
+        "DON-02",
+        "DON-03",
+        "DON-05",
+        "DON-06",
+        "DON-10",
+        "DON-11",
+        "DON-13",
+        "DON-14",
+        "INC-01"
+      ],
+      "limite": "Jamais « certifié RGPD », sauf schéma agréé de l'article 42."
+    },
+    {
+      "id": "asvs",
+      "texte": "Auto-évaluation OWASP ASVS 5.0",
+      "nature": "auto-évaluation",
+      "attestation": "rapport",
+      "controles": [
+        "ACC-01",
+        "ACC-02",
+        "ACC-03",
+        "ACC-05",
+        "ACC-07",
+        "ACC-10",
+        "ACC-11",
+        "ACC-12",
+        "ACC-14",
+        "API-01",
+        "API-04",
+        "API-06",
+        "API-08",
+        "API-09",
+        "CHA-01",
+        "CHA-05",
+        "CHA-06",
+        "CLI-01",
+        "CLI-02",
+        "CLI-03",
+        "CRY-01",
+        "CRY-02",
+        "CRY-03",
+        "CRY-04",
+        "CRY-05",
+        "CRY-06",
+        "DIS-01",
+        "DIS-03",
+        "DON-07",
+        "EDG-02",
+        "EDG-04",
+        "EDG-08",
+        "FIC-01",
+        "FIC-02",
+        "FIC-03",
+        "FIC-04",
+        "FIC-05",
+        "FIC-06",
+        "GOU-02",
+        "GOU-05",
+        "IDE-01",
+        "IDE-02",
+        "IDE-03",
+        "IDE-06",
+        "IDE-07",
+        "IDE-08",
+        "IDE-09",
+        "IDE-11",
+        "IDE-12",
+        "IDE-13",
+        "IDE-14",
+        "IDE-15",
+        "IDE-16",
+        "IDE-17",
+        "IDE-18",
+        "INF-03",
+        "INJ-01",
+        "INJ-02",
+        "INJ-03",
+        "INJ-04",
+        "INJ-05",
+        "INJ-07",
+        "INJ-08",
+        "INJ-09",
+        "INJ-10",
+        "INJ-11",
+        "INJ-12",
+        "JOU-01",
+        "JOU-02",
+        "JOU-03",
+        "JOU-04",
+        "SEC-01",
+        "SEC-02",
+        "SEC-05"
+      ],
+      "limite": "L'OWASP ne certifie personne : dire « auto-évaluation », le niveau visé et la date.",
+      "horsContexteAdmis": true
+    },
+    {
+      "id": "accessibilite",
+      "texte": "Accessibilité WCAG 2.2 AA, auto-évaluation",
+      "nature": "auto-évaluation",
+      "attestation": "rapport",
+      "controles": ["JUR-05"],
+      "limite": "Dire « partiellement conforme » si c'est le cas."
+    },
+    {
+      "id": "csa-star-1",
+      "texte": "CSA STAR niveau 1",
+      "nature": "auto-évaluation publiée",
+      "attestation": "certificat",
+      "controles": ["GOU-05"],
+      "limite": "Questionnaire CAIQ publié au registre. C'est une auto-évaluation, pas un audit.",
+      "joursMax": 366
+    },
+    {
+      "id": "pci-prestataire",
+      "texte": "Paiements par carte traités par un prestataire certifié PCI DSS",
+      "nature": "attestation du prestataire",
+      "attestation": "certificat",
+      "controles": ["PAY-01"],
+      "limite": "La certification est celle du prestataire. Jamais « nous sommes certifiés PCI ».",
+      "joursMax": 366
+    },
+    {
+      "id": "pci-saq-a",
+      "texte": "PCI DSS 4.0.1, questionnaire SAQ A complété",
+      "nature": "auto-évaluation signée",
+      "attestation": "certificat",
+      "controles": ["PAY-01", "INC-01"],
+      "limite": "À refaire chaque année.",
+      "joursMax": 366
+    },
+    {
+      "id": "pentest",
+      "texte": "Test d'intrusion indépendant",
+      "nature": "tiers",
+      "attestation": "certificat",
+      "controles": ["GOU-04"],
+      "limite": "Donner la date. Le rapport se partage sous accord.",
+      "joursMax": 366
+    },
+    {
+      "id": "iso-27001",
+      "texte": "Certifié ISO/IEC 27001:2022",
+      "nature": "tiers accrédité",
+      "attestation": "certificat",
+      "controles": [],
+      "limite": "Organisme accrédité (COFRAC ou équivalent IAF), périmètre et numéro affichés.",
+      "joursMax": 1096
+    },
+    {
+      "id": "soc2-type-1",
+      "texte": "Rapport SOC 2 Type I",
+      "nature": "tiers (cabinet CPA)",
+      "attestation": "certificat",
+      "controles": [],
+      "limite": "Un rapport, pas une certification. Vaut pour une date.",
+      "joursMax": 366
+    },
+    {
+      "id": "soc2-type-2",
+      "texte": "Rapport SOC 2 Type II",
+      "nature": "tiers (cabinet CPA)",
+      "attestation": "certificat",
+      "controles": [],
+      "limite": "Un rapport, pas une certification. Indiquer la période observée.",
+      "joursMax": 366
+    },
+    {
+      "id": "iso-27701",
+      "texte": "Certifié ISO/IEC 27701",
+      "nature": "tiers accrédité",
+      "attestation": "certificat",
+      "controles": [],
+      "limite": "Vie privée. Ne vaut pas conformité au RGPD.",
+      "joursMax": 1096
+    },
+    {
+      "id": "iso-42001",
+      "texte": "Certifié ISO/IEC 42001",
+      "nature": "tiers accrédité",
+      "attestation": "certificat",
+      "controles": [],
+      "limite": "Management de l'IA. Ne vaut pas conformité à l'AI Act.",
+      "joursMax": 1096
+    },
+    {
+      "id": "aiuc-1",
+      "texte": "AIUC-1",
+      "nature": "tiers",
+      "attestation": "certificat",
+      "controles": [],
+      "limite": "Référentiel privé pour les agents IA.",
+      "joursMax": 366
+    }
+  ]
+}
