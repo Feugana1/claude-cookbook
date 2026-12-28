@@ -1,0 +1,32 @@
+# À copier dans .github/workflows/socle-securite.yml, puis à rendre obligatoire sur la branche principale.
+# Remplacer <EMPREINTE> par le commit complet (40 caractères) de la version voulue de chaque action.
+name: Socle sécurité
+
+on:
+  pull_request:
+  schedule:
+    - cron: '23 4 * * 1' # la péremption des preuves se voit même sans commit
+
+permissions:
+  contents: read
+
+jobs:
+  socle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash # active pipefail, absent du shell par défaut
+    steps:
+      - uses: actions/checkout@<EMPREINTE>
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@<EMPREINTE>
+        with:
+          node-version: 24
+      - name: Les outils savent échouer
+        run: node --test socle-securite/outils/*.test.mjs
+      - name: Profil et preuves
+        run: node socle-securite/outils/verifier.mjs --profil docs/security/socle-profil.json
+      - name: Gardes
+        run: node socle-securite/outils/gardes.mjs --base docs/security/socle-gardes-base.json

@@ -3,6 +3,8 @@
 ## Unreleased
 
 ### Added
+- `plugins/core/socle-securite/` (v1.1.0) : catalogue de 202 contrôles en 22 domaines (`catalogue.json`), vérifieur de profil (`outils/verifier.mjs`), gardes à cliquet G00–G15 sans dépendance (`outils/gardes.mjs`, exemples ko/ok testés, exemption `socle-ok:<garde> <raison>`), modèles (profil, plan de traitement, CI).
+- scan-secu step 60 : lance `gardes.mjs` contre la base gelée du projet ; hausse = FAIL, outil en erreur = FAIL, sans base = WARN, socle absent = SKIP explicite. Cas de test dans `scripts/test-scan-secu-steps.sh`.
 - `docs/architecture.md` : schémas mermaid (distribution marketplace → core / packs → projet, plugin vs bootstrap ; trois couches ; cycle d'une feature avec hooks, revue croisée, CI). Lié depuis README, AGENTS, setup et orchestration.
 - `docs/claude-config/orchestration.md` : choix de candidat par disponibilité/quota (Antigravity d'abord avec jetons, Copilot en début de mois, sinon premier disponible ; famille ≠ builder prime).
 - `docs/diagrams/` : cinématique de l'orchestration en HTML/SVG autonome (séquence du cycle feature avec fragment alt « famille ≠ builder » ; organigramme du choix de harnais). Style par défaut du skill diagram-design, restylable sur demande.
